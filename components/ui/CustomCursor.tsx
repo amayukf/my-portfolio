@@ -19,6 +19,7 @@ export function CustomCursor() {
   )
   const enabled = Boolean(isFinePointer && !reducedMotion)
   const [hovered, setHovered] = useState(false)
+  const [cursorLabel, setCursorLabel] = useState<string | null>(null)
   const [pressed, setPressed] = useState(false)
   const [visible, setVisible] = useState(false)
 
@@ -36,8 +37,11 @@ export function CustomCursor() {
       targetY = e.clientY
       setVisible(true)
       const target = e.target as HTMLElement | null
+      const labeledEl = target?.closest<HTMLElement>('[data-cursor-label]')
+      setCursorLabel(labeledEl?.dataset.cursorLabel ?? null)
       const interactive = Boolean(
-        target?.closest('a, button, input, textarea, [role="button"], [data-interactive="true"]')
+        labeledEl ||
+          target?.closest('a, button, input, textarea, [role="button"], [data-interactive="true"]')
       )
       setHovered(interactive)
     }
@@ -79,13 +83,23 @@ export function CustomCursor() {
       className="pointer-events-none fixed left-0 top-0 z-[95] -ml-5 -mt-5 transition-opacity duration-150"
       style={{ opacity: visible ? 1 : 0 }}
     >
-      <div
-        className={`flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-200 ease-out ${
-          hovered
-            ? 'scale-110 border border-[#2B45FF] bg-[#2B45FF]/15'
-            : 'scale-[0.26] bg-[#2B45FF]'
-        } ${pressed ? 'scale-75' : ''}`}
-      />
+      {cursorLabel ? (
+        <div
+          className={`flex h-10 items-center justify-center rounded-full bg-[#2B45FF] px-3.5 font-mono text-[10px] font-bold uppercase tracking-widest text-white shadow-lg transition-transform duration-150 ${
+            pressed ? 'scale-90' : 'scale-100'
+          }`}
+        >
+          {cursorLabel}
+        </div>
+      ) : (
+        <div
+          className={`flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-200 ease-out ${
+            hovered
+              ? 'scale-110 border border-[#2B45FF] bg-[#2B45FF]/15'
+              : 'scale-[0.26] bg-[#2B45FF]'
+          } ${pressed ? 'scale-75' : ''}`}
+        />
+      )}
     </div>
   )
 }

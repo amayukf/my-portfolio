@@ -46,9 +46,31 @@ export function AchievementsView() {
             <h1 className="sr-only">Achievements, Hackathons &amp; Leadership</h1>
           </div>
 
-          <span className="font-mono text-sm font-semibold text-[var(--ink)] tabular-nums">
-            {current.number} / {String(achievements.length).padStart(2, '0')}
-          </span>
+          <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-1 sm:flex" role="tablist" aria-label="Jump to achievement">
+              {achievements.map((item, i) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === index}
+                  aria-label={`Achievement ${item.number}: ${item.title}`}
+                  onClick={() => setIndex(i)}
+                  className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition ${
+                    i === index
+                      ? 'bg-[#2B45FF] text-white'
+                      : 'text-[var(--ink-subtle)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {item.number}
+                </button>
+              ))}
+            </div>
+
+            <span className="font-mono text-sm font-semibold text-[var(--ink)] tabular-nums">
+              {current.number} / {String(achievements.length).padStart(2, '0')}
+            </span>
+          </div>
         </div>
 
         <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-[var(--border)]">

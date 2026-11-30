@@ -8,6 +8,7 @@ import { TransitionProvider } from '@/components/providers/TransitionProvider'
 import { IntroLoader } from '@/components/ui/IntroLoader'
 import { CustomCursor } from '@/components/ui/CustomCursor'
 import { SiteHeader } from '@/components/layout/SiteHeader'
+import { SiteFooter } from '@/components/layout/SiteFooter'
 import './globals.css'
 
 const inter = Inter({
@@ -152,6 +153,7 @@ export default function RootLayout({
               <CustomCursor />
               <SiteHeader />
               <main className="min-h-dvh pt-16">{children}</main>
+              <SiteFooter />
               {process.env.VERCEL ? <Analytics /> : null}
             </TransitionProvider>
           </SmoothScrollProvider>

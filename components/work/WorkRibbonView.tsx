@@ -13,6 +13,7 @@ import {
 import { profile } from '@/data/profile'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 import { usePageTransition } from '@/components/providers/TransitionProvider'
+import { MobileFramesPreview } from '@/components/work/MobileFramesPreview'
 
 function pad2(n: number) {
   return String(n).padStart(2, '0')
@@ -38,15 +39,52 @@ export function WorkRibbonView() {
     return projects.filter((p) => p.categories.includes(filter))
   }, [filter])
 
+  const filterCounts = useMemo<Record<ProjectFilter, number>>(() => {
+    return {
+      ALL: projects.length,
+      WEB: projects.filter((p) => p.categories.includes('WEB')).length,
+      MOBILE: projects.filter((p) => p.categories.includes('MOBILE')).length,
+      AI: projects.filter((p) => p.categories.includes('AI')).length,
+      HARDWARE: projects.filter((p) => p.categories.includes('HARDWARE')).length,
+    }
+  }, [])
+
+  const isCircular = filteredProjects.length >= 5
   const activeProject = filteredProjects[activeIndex] ?? filteredProjects[0]
 
-  const selectIndex = useCallback(
-    (next: number) => {
-      const clamped = Math.max(0, Math.min(filteredProjects.length - 1, next))
-      setActiveIndex(clamped)
-      targetRef.current = clamped
+  const stepBy = useCallback(
+    (delta: number) => {
+      const len = filteredProjects.length
+      if (len === 0) return
+      if (isCircular) {
+        const nextVirtual = targetRef.current + delta
+        targetRef.current = nextVirtual
+        setActiveIndex(((Math.round(nextVirtual) % len) + len) % len)
+      } else {
+        const clamped = Math.max(0, Math.min(len - 1, activeIndex + delta))
+        targetRef.current = clamped
+        setActiveIndex(clamped)
+      }
     },
-    [filteredProjects.length]
+    [filteredProjects.length, isCircular, activeIndex]
+  )
+
+  const selectIndex = useCallback(
+    (targetIdx: number) => {
+      const len = filteredProjects.length
+      if (len === 0) return
+      const bounded = ((targetIdx % len) + len) % len
+      if (isCircular) {
+        let diff = bounded - activeIndex
+        if (diff > len / 2) diff -= len
+        if (diff < -len / 2) diff += len
+        targetRef.current += diff
+      } else {
+        targetRef.current = bounded
+      }
+      setActiveIndex(bounded)
+    },
+    [filteredProjects.length, isCircular, activeIndex]
   )
 
   const handleFilterChange = (nextFilter: ProjectFilter) => {
@@ -91,26 +129,22 @@ export function WorkRibbonView() {
       if (tag === 'INPUT' || tag === 'TEXTAREA') return
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault()
-        selectIndex(activeIndex + 1)
+        stepBy(1)
       } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
         e.preventDefault()
-        selectIndex(activeIndex - 1)
+        stepBy(-1)
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [activeIndex, selectIndex])
+  }, [stepBy])
 
   const onWheelRibbon = (e: React.WheelEvent<HTMLDivElement>) => {
     const now = performance.now()
     if (now - wheelLockRef.current < 160) return
     if (Math.abs(e.deltaY) < 12) return
     wheelLockRef.current = now
-    if (e.deltaY > 0) {
-      selectIndex(activeIndex + 1)
-    } else {
-      selectIndex(activeIndex - 1)
-    }
+    stepBy(e.deltaY > 0 ? 1 : -1)
   }
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -123,7 +157,7 @@ export function WorkRibbonView() {
     const delta = dragStartYRef.current - e.clientY
     dragStartYRef.current = null
     if (Math.abs(delta) > 36) {
-      selectIndex(activeIndex + (delta > 0 ? 1 : -1))
+      stepBy(delta > 0 ? 1 : -1)
     }
   }
 
@@ -137,7 +171,7 @@ export function WorkRibbonView() {
     const delta = touchStartYRef.current - endY
     touchStartYRef.current = null
     if (Math.abs(delta) > 35) {
-      selectIndex(activeIndex + (delta > 0 ? 1 : -1))
+      stepBy(delta > 0 ? 1 : -1)
     }
   }
 
@@ -266,12 +300,17 @@ export function WorkRibbonView() {
               style={{ transformStyle: 'preserve-3d' }}
             >
               {filteredProjects.map((project, i) => {
-                const delta = i - displayPos
+                const len = filteredProjects.length
+                let delta = i - displayPos
+                if (isCircular && len > 0) {
+                  delta = (((delta % len) + len) % len)
+                  if (delta > len / 2) delta -= len
+                }
                 const absDelta = Math.abs(delta)
-                if (absDelta > 2.6) return null
+                if (absDelta > 2.4) return null
 
-                const translateY = delta * 225
-                const translateX = Math.sin(delta * 1.05) * 82
+                const translateY = delta * 215
+                const translateX = Math.sin(delta * 1.08) * 84
                 const translateZ = -absDelta * 135
                 const rotateX = Math.max(-40, Math.min(40, -delta * 15))
                 const rotateY = Math.sin(delta * 0.9) * 14
@@ -284,6 +323,7 @@ export function WorkRibbonView() {
                   <button
                     key={project.slug}
                     type="button"
+                    data-cursor-label={isCenter ? 'OPEN' : 'FOCUS'}
                     onClick={() => {
                       if (isCenter) {
                         navigate(`/work/${project.slug}`, {
@@ -313,17 +353,23 @@ export function WorkRibbonView() {
                   >
                     <div
                       className={`relative w-full bg-[var(--surface)] ${
-                        project.thumbnail.endsWith('.svg') ? 'aspect-[16/10]' : 'aspect-[2/1]'
+                        project.mobileFrames || project.thumbnail.endsWith('.svg')
+                          ? 'aspect-[16/10]'
+                          : 'aspect-[2/1]'
                       }`}
                     >
-                      <Image
-                        src={project.thumbnail}
-                        alt={`${project.title} preview`}
-                        fill
-                        sizes="(max-width: 1280px) 360px, 410px"
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                        priority={i < 3}
-                      />
+                      {project.mobileFrames ? (
+                        <MobileFramesPreview frames={project.mobileFrames} compact />
+                      ) : (
+                        <Image
+                          src={project.thumbnail}
+                          alt={`${project.title} preview`}
+                          fill
+                          sizes="(max-width: 1280px) 360px, 410px"
+                          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                          priority={i < 3}
+                        />
+                      )}
                       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 py-3 text-white">
                         <span className="font-mono text-[11px] uppercase tracking-wider text-white/85">
                           {project.number} · {project.categoryLabel}
@@ -367,17 +413,23 @@ export function WorkRibbonView() {
                   >
                     <div
                       className={`relative w-full bg-[var(--surface)] ${
-                        activeProject.thumbnail.endsWith('.svg') ? 'aspect-[16/10]' : 'aspect-[2/1]'
+                        activeProject.mobileFrames || activeProject.thumbnail.endsWith('.svg')
+                          ? 'aspect-[16/10]'
+                          : 'aspect-[2/1]'
                       }`}
                     >
-                      <Image
-                        src={activeProject.thumbnail}
-                        alt={`${activeProject.title} preview`}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 410px"
-                        className="object-cover object-top"
-                        priority
-                      />
+                      {activeProject.mobileFrames ? (
+                        <MobileFramesPreview frames={activeProject.mobileFrames} compact />
+                      ) : (
+                        <Image
+                          src={activeProject.thumbnail}
+                          alt={`${activeProject.title} preview`}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 410px"
+                          className="object-cover object-top"
+                          priority
+                        />
+                      )}
                     </div>
                     <div className="p-4">
                       <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
@@ -399,8 +451,8 @@ export function WorkRibbonView() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => selectIndex(activeIndex - 1)}
-                  disabled={activeIndex === 0}
+                  onClick={() => stepBy(-1)}
+                  disabled={!isCircular && activeIndex === 0}
                   aria-label="Previous project"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] disabled:opacity-35"
                 >
@@ -408,8 +460,8 @@ export function WorkRibbonView() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => selectIndex(activeIndex + 1)}
-                  disabled={activeIndex === filteredProjects.length - 1}
+                  onClick={() => stepBy(1)}
+                  disabled={!isCircular && activeIndex === filteredProjects.length - 1}
                   aria-label="Next project"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] disabled:opacity-35"
                 >
@@ -504,7 +556,8 @@ export function WorkRibbonView() {
                     : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
                 }`}
               >
-                {tab}
+                <span>{tab}</span>
+                <sup className="ml-0.5 text-[9px] opacity-65">{filterCounts[tab]}</sup>
               </button>
             )
           })}
@@ -514,8 +567,8 @@ export function WorkRibbonView() {
           <div className="hidden items-center gap-1.5 text-[11px] font-mono text-[var(--ink-subtle)] lg:flex">
             <button
               type="button"
-              onClick={() => selectIndex(activeIndex - 1)}
-              disabled={activeIndex === 0}
+              onClick={() => stepBy(-1)}
+              disabled={!isCircular && activeIndex === 0}
               aria-label="Previous project"
               className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-30"
             >
@@ -523,8 +576,8 @@ export function WorkRibbonView() {
             </button>
             <button
               type="button"
-              onClick={() => selectIndex(activeIndex + 1)}
-              disabled={activeIndex === filteredProjects.length - 1}
+              onClick={() => stepBy(1)}
+              disabled={!isCircular && activeIndex === filteredProjects.length - 1}
               aria-label="Next project"
               className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-30"
             >

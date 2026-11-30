@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink } from 'lucide-react'
 import type { ProjectCaseStudy } from '@/data/projects'
 import { TransitionLink } from '@/components/ui/TransitionLink'
+import { MobileFramesPreview } from '@/components/work/MobileFramesPreview'
 
 const TICK_COUNT = 22
 
@@ -54,17 +55,17 @@ export function CaseStudyView({
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
         {/* Sticky Left Meta Column */}
         <aside className="lg:col-span-3">
-          <div className="space-y-6 lg:sticky lg:top-24">
+          <div className="space-y-4 lg:sticky lg:top-20">
             <div>
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 {project.categoryLabel}
               </span>
-              <h1 className="font-display mt-2 text-3xl font-black leading-[0.98] tracking-[-0.04em] text-[var(--ink)] sm:text-4xl">
+              <h1 className="font-display mt-1.5 text-2xl font-black leading-[1.0] tracking-[-0.04em] text-[var(--ink)] sm:text-3xl">
                 {project.title}
               </h1>
             </div>
 
-            <div className="space-y-4 border-t border-[var(--border)] pt-5 text-sm">
+            <div className="space-y-3.5 border-t border-[var(--border)] pt-4 text-sm">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-subtle)]">
                   About
@@ -161,6 +162,15 @@ export function CaseStudyView({
         {/* Center Narrow Column: Stacked Mockups + Case Study Narrative */}
         <div className="space-y-12 lg:col-span-8">
           <div className="mx-auto max-w-3xl space-y-6">
+            {project.mobileFrames && (
+              <figure className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-sm">
+                <MobileFramesPreview frames={project.mobileFrames} />
+                <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[var(--border)] px-4 py-2.5 font-mono text-[11px] text-[var(--ink-muted)]">
+                  <span>{project.title} — Mobile UI Screens</span>
+                  <span className="shrink-0">Figma / App screens</span>
+                </figcaption>
+              </figure>
+            )}
             {project.gallery.map((item, idx) => (
               <figure
                 key={item.src}
@@ -301,10 +311,10 @@ export function CaseStudyView({
           </div>
         </div>
 
-        {/* Right Column: Thin Tick-Mark Scroll Indicator */}
+        {/* Right Column: Interactive Thin Tick-Mark Scroll Indicator */}
         <div className="hidden lg:col-span-1 lg:flex lg:justify-end">
-          <div
-            aria-hidden="true"
+          <nav
+            aria-label="Case study scroll progress"
             className="sticky top-28 flex h-[60vh] flex-col items-end justify-between py-4"
           >
             {Array.from({ length: TICK_COUNT }, (_, idx) => {
@@ -312,23 +322,36 @@ export function CaseStudyView({
               const isCurrent = idx === activeTick
               const passed = idx <= activeTick
               return (
-                <span
+                <button
                   key={idx}
-                  className={`block h-[2px] rounded-full transition-all duration-150 ${
-                    isCurrent
-                      ? 'w-7 bg-[#2B45FF]'
-                      : passed
-                        ? isMajor
-                          ? 'w-4 bg-[var(--ink)]/55'
-                          : 'w-2.5 bg-[var(--ink)]/30'
-                        : isMajor
-                          ? 'w-4 bg-[var(--border-strong)]'
-                          : 'w-2 bg-[var(--border)]'
-                  }`}
-                />
+                  type="button"
+                  aria-label={`Jump to ${Math.round((idx / (TICK_COUNT - 1)) * 100)}% of case study`}
+                  onClick={() => {
+                    const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+                    window.scrollTo({
+                      top: (idx / (TICK_COUNT - 1)) * Math.max(0, maxScroll),
+                      behavior: 'smooth',
+                    })
+                  }}
+                  className="group flex h-3 w-8 items-center justify-end"
+                >
+                  <span
+                    className={`block h-[2px] rounded-full transition-all duration-150 group-hover:bg-[#2B45FF] ${
+                      isCurrent
+                        ? 'w-7 bg-[#2B45FF]'
+                        : passed
+                          ? isMajor
+                            ? 'w-4 bg-[var(--ink)]/55'
+                            : 'w-2.5 bg-[var(--ink)]/30'
+                          : isMajor
+                            ? 'w-4 bg-[var(--border-strong)]'
+                            : 'w-2 bg-[var(--border)]'
+                    }`}
+                  />
+                </button>
               )
             })}
-          </div>
+          </nav>
         </div>
       </div>
     </article>

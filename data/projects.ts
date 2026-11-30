@@ -36,6 +36,10 @@ export interface ProjectCaseStudy {
     | 'blood'
     | 'shopease'
   thumbnail: string
+  mobileFrames?: {
+    src: string
+    label: string
+  }[]
   gallery: {
     src: string
     caption: string
@@ -228,13 +232,17 @@ export const projects: ProjectCaseStudy[] = [
     ],
     github: 'https://github.com/amayukf/Meketa-scam-shield',
     liveDemo: undefined,
-    needsScreenshot: true,
+    needsScreenshot: false,
     needsLinks: false,
     accentTint: '#C83E2B',
     mockupVariant: 'meketa',
-    thumbnail: '/images/projects/meketa.svg',
+    thumbnail: '/images/projects/meketa-scamalert.png',
+    mobileFrames: [
+      { src: '/images/projects/meketa-dashboard.png', label: 'Home Dashboard' },
+      { src: '/images/projects/meketa-scamalert.png', label: 'SMS Scam Alert' },
+      { src: '/images/projects/meketa-history.png', label: 'Alert History' },
+    ],
     gallery: [
-      { src: '/images/projects/meketa.svg', caption: 'Offline SMS threat scanner & risk breakdown' },
       { src: '/images/projects/meketa-rules.svg', caption: 'On-device detection pipeline & alert states' },
     ],
   },
