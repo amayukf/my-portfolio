@@ -152,7 +152,7 @@ export default function RootLayout({
               <IntroLoader />
               <CustomCursor />
               <SiteHeader />
-              <main className="min-h-dvh pt-16">{children}</main>
+              <main className="min-h-dvh pb-24 pt-16 lg:pb-0">{children}</main>
               <SiteFooter />
               {process.env.VERCEL ? <Analytics /> : null}
             </TransitionProvider>

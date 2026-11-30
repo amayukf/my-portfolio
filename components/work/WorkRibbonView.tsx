@@ -32,7 +32,6 @@ export function WorkRibbonView() {
   const rafRef = useRef<number>(0)
   const wheelLockRef = useRef(0)
   const dragStartYRef = useRef<number | null>(null)
-  const touchStartYRef = useRef<number | null>(null)
 
   const filteredProjects = useMemo<ProjectCaseStudy[]>(() => {
     if (filter === 'ALL') return projects
@@ -161,20 +160,6 @@ export function WorkRibbonView() {
     }
   }
 
-  const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    touchStartYRef.current = e.touches[0]?.clientY ?? null
-  }
-
-  const onTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStartYRef.current === null) return
-    const endY = e.changedTouches[0]?.clientY ?? touchStartYRef.current
-    const delta = touchStartYRef.current - endY
-    touchStartYRef.current = null
-    if (Math.abs(delta) > 35) {
-      stepBy(delta > 0 ? 1 : -1)
-    }
-  }
-
   return (
     <section
       aria-label="Selected work showcase"
@@ -199,8 +184,128 @@ export function WorkRibbonView() {
         </div>
       </div>
 
-      {/* Main 3-Column Desktop Stage / Mobile Swipe Stage */}
-      <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-center gap-6 py-4 lg:grid-cols-12 lg:gap-6 lg:py-0">
+      {/* MOBILE NATURAL SCROLLABLE PROJECT FEED (< lg) */}
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-5 py-4 lg:hidden">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
+            01 / SELECTED WORK ({pad2(filteredProjects.length)})
+          </span>
+          <span className="font-mono text-[11px] text-[var(--ink-subtle)]">
+            Scroll to explore ↓
+          </span>
+        </div>
+
+        {/* Filter pills right at top for easy thumb access */}
+        <div
+          role="tablist"
+          aria-label="Filter mobile projects by category"
+          className="flex flex-wrap items-center gap-1.5"
+        >
+          {projectFilters.map((tab) => {
+            const active = filter === tab
+            return (
+              <button
+                key={`mobile-${tab}`}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => handleFilterChange(tab)}
+                className={`rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold tracking-wider transition ${
+                  active
+                    ? 'bg-[var(--ink)] text-[var(--bg)]'
+                    : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]'
+                }`}
+              >
+                <span>{tab}</span>
+                <sup className="ml-0.5 text-[9px] opacity-65">{filterCounts[tab]}</sup>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="space-y-4">
+          {filteredProjects.map((project, idx) => (
+            <TransitionLink
+              key={`mobile-card-${project.slug}`}
+              href={`/work/${project.slug}`}
+              sectionMeta={{
+                code: project.number,
+                word: project.title.toUpperCase(),
+              }}
+              className="block overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-sm transition active:scale-[0.99]"
+            >
+              <div
+                className={`relative w-full bg-[var(--surface)] ${
+                  project.mobileFrames || project.thumbnail.endsWith('.svg')
+                    ? 'aspect-[16/10]'
+                    : 'aspect-[2/1]'
+                }`}
+              >
+                {project.mobileFrames ? (
+                  <MobileFramesPreview frames={project.mobileFrames} compact />
+                ) : (
+                  <Image
+                    src={project.thumbnail}
+                    alt={`${project.title} preview`}
+                    fill
+                    sizes="100vw"
+                    className={
+                      project.imageFit === 'contain'
+                        ? 'bg-[#F5F5F6] object-contain object-center p-2'
+                        : 'object-cover object-top'
+                    }
+                    priority={idx < 2}
+                  />
+                )}
+              </div>
+
+              <div className="p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
+                    {project.number} · {project.categoryLabel}
+                  </span>
+                  <span className="font-mono text-[11px] text-[var(--ink-subtle)]">
+                    {project.launch}
+                  </span>
+                </div>
+
+                <h2 className="font-display mt-1 text-xl font-extrabold tracking-tight text-[var(--ink)]">
+                  {project.title}
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                  {project.shortDescription}
+                </p>
+
+                <div className="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-3">
+                  <span className="text-[11px] font-medium text-[var(--ink-muted)]">
+                    {project.role}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--accent)]">
+                    View project <ArrowUpRight size={13} />
+                  </span>
+                </div>
+              </div>
+            </TransitionLink>
+          ))}
+        </div>
+
+        <TransitionLink
+          href="/playground"
+          sectionMeta={{ code: '02', word: 'PLAYGROUND' }}
+          className="mt-2 flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 text-sm font-bold text-[var(--ink)]"
+        >
+          <div>
+            <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">
+              Up next · 02
+            </span>
+            <span className="font-display text-lg font-extrabold">Explore Playground</span>
+          </div>
+          <ArrowUpRight size={18} className="text-[var(--accent)]" />
+        </TransitionLink>
+      </div>
+
+      {/* Main 3-Column Desktop Stage (lg+) */}
+      <div className="mx-auto hidden w-full max-w-[1440px] flex-1 grid-cols-1 items-center gap-6 py-4 lg:grid lg:grid-cols-12 lg:gap-6 lg:py-0">
         {/* LEFT COLUMN: Active Project Metadata + Big Pale-Blue Counter */}
         <div className="order-2 flex h-full flex-col justify-between lg:order-1 lg:col-span-3 lg:py-6">
           <div className="space-y-5">
@@ -390,97 +495,6 @@ export function WorkRibbonView() {
               })}
             </div>
           </div>
-
-          {/* MOBILE VERTICAL SWIPE CAROUSEL */}
-          <div
-            onTouchStart={onTouchStart}
-            onTouchEnd={onTouchEnd}
-            className="lg:hidden"
-          >
-            {activeProject && (
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeProject.slug}
-                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -18 }}
-                  transition={{ duration: 0.24 }}
-                  className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-lg"
-                >
-                  <TransitionLink
-                    href={`/work/${activeProject.slug}`}
-                    sectionMeta={{
-                      code: activeProject.number,
-                      word: activeProject.title.toUpperCase(),
-                    }}
-                    className="block"
-                  >
-                    <div
-                      className={`relative w-full bg-[var(--surface)] ${
-                        activeProject.mobileFrames || activeProject.thumbnail.endsWith('.svg')
-                          ? 'aspect-[16/10]'
-                          : 'aspect-[2/1]'
-                      }`}
-                    >
-                      {activeProject.mobileFrames ? (
-                        <MobileFramesPreview frames={activeProject.mobileFrames} compact />
-                      ) : (
-                        <Image
-                          src={activeProject.thumbnail}
-                          alt={`${activeProject.title} preview`}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 410px"
-                          className={
-                            activeProject.imageFit === 'contain'
-                              ? 'bg-[#F5F5F6] object-contain object-center p-2'
-                              : 'object-cover object-top'
-                          }
-                          priority
-                        />
-                      )}
-                    </div>
-                    <div className="p-4">
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
-                        {activeProject.number} · {activeProject.categoryLabel}
-                      </span>
-                      <h2 className="font-display mt-1 text-2xl font-extrabold tracking-tight text-[var(--ink)]">
-                        {activeProject.title}
-                      </h2>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
-                        {activeProject.shortDescription}
-                      </p>
-                    </div>
-                  </TransitionLink>
-                </motion.div>
-              </AnimatePresence>
-            )}
-
-            <div className="mt-3 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => stepBy(-1)}
-                  disabled={!isCircular && activeIndex === 0}
-                  aria-label="Previous project"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] disabled:opacity-35"
-                >
-                  <ArrowUp size={16} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepBy(1)}
-                  disabled={!isCircular && activeIndex === filteredProjects.length - 1}
-                  aria-label="Next project"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] disabled:opacity-35"
-                >
-                  <ArrowDown size={16} />
-                </button>
-              </div>
-              <span className="font-mono text-[11px] text-[var(--ink-subtle)]">
-                Swipe or tap arrows
-              </span>
-            </div>
-          </div>
         </div>
 
         {/* RIGHT COLUMN: Stacked Project Titles List (Desktop) */}
@@ -542,8 +556,8 @@ export function WorkRibbonView() {
         </div>
       </div>
 
-      {/* Bottom Filter Bar + View Project CTA */}
-      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3">
+      {/* Bottom Filter Bar + View Project CTA (Desktop) */}
+      <div className="mx-auto hidden w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3 lg:flex">
         <div
           role="tablist"
           aria-label="Filter projects by category"
