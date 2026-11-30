@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#0B0C0E"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#121418" stroke="#262932" stroke-width="2"/>
+  <text x="96" y="106" fill="#34D399" font-family="ui-monospace, monospace" font-size="13" font-weight="700">GIFTYTECH ETHIOPIA · PRODUCTION STOREFRONT · 95+ LIGHTHOUSE</text>
+  <text x="880" y="106" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="13">gifty-tech.vercel.app</text>
+  <text x="96" y="216" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="-2">Precision Laptops &amp; Tech</text>
+  <text x="96" y="264" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="20">High-conversion commercial storefront engineered for mobile speed and SEO.</text>
+  <rect x="96" y="320" width="320" height="350" rx="20" fill="#181B22" stroke="#2A2E39"/>
+  <rect x="124" y="348" width="264" height="160" rx="12" fill="#0E1014"/>
+  <text x="256" y="436" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="14">ULTRABOOK SERIES</text>
+  <text x="124" y="546" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Workstation Pro</text>
+  <text x="124" y="580" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="14">Spec comparison · Instant inquiry</text>
+  <rect x="444" y="320" width="320" height="350" rx="20" fill="#181B22" stroke="#2A2E39"/>
+  <rect x="472" y="348" width="264" height="160" rx="12" fill="#0E1014"/>
+  <text x="604" y="436" text-anchor="middle" fill="#6B7EFF" font-family="ui-monospace, monospace" font-size="14">CREATOR LINEUP</text>
+  <text x="472" y="546" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Mobile &amp; Accessories</text>
+  <text x="472" y="580" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="14">JSON-LD schema · WCAG AA contrast</text>
+  <rect x="792" y="320" width="312" height="350" rx="20" fill="#2B45FF"/>
+  <text x="824" y="382" fill="#D5DCFF" font-family="ui-monospace, monospace" font-size="13">VERIFIED METRICS</text>
+  <text x="824" y="452" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="52" font-weight="800">95+</text>
+  <text x="824" y="486" fill="#E9ECFF" font-family="system-ui, sans-serif" font-size="17">Lighthouse Performance &amp; SEO</text>
+  <text x="824" y="580" fill="#D5DCFF" font-family="ui-monospace, monospace" font-size="13">React · TypeScript · Framer Motion</text>
+</svg>

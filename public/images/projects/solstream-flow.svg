@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#E9E9EB"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#FFFFFF" stroke="#D1D3DA" stroke-width="2"/>
+  <text x="96" y="108" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">SOLSTREAM ARCHITECTURE · DEV3PACK</text>
+  <rect x="96" y="160" width="280" height="180" rx="18" fill="#F4F5F7" stroke="#D1D3DA"/>
+  <text x="128" y="210" fill="#111113" font-family="system-ui, sans-serif" font-size="24" font-weight="700">1. Wallet Tip</text>
+  <text x="128" y="248" fill="#52545E" font-family="system-ui, sans-serif" font-size="15">Solana Devnet transfer</text>
+  <text x="128" y="274" fill="#52545E" font-family="system-ui, sans-serif" font-size="15">+ supporter memo</text>
+  <path d="M396 250H444" stroke="#2B45FF" stroke-width="3" stroke-linecap="round"/>
+  <rect x="460" y="160" width="280" height="180" rx="18" fill="#F4F5F7" stroke="#D1D3DA"/>
+  <text x="492" y="210" fill="#111113" font-family="system-ui, sans-serif" font-size="24" font-weight="700">2. TTS Synth</text>
+  <text x="492" y="248" fill="#52545E" font-family="system-ui, sans-serif" font-size="15">ElevenLabs voice buffer</text>
+  <text x="492" y="274" fill="#52545E" font-family="system-ui, sans-serif" font-size="15">with queue lock</text>
+  <path d="M760 250H808" stroke="#2B45FF" stroke-width="3" stroke-linecap="round"/>
+  <rect x="824" y="160" width="280" height="180" rx="18" fill="#2B45FF"/>
+  <text x="856" y="210" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="700">3. OBS Alert</text>
+  <text x="856" y="248" fill="#DDE3FF" font-family="system-ui, sans-serif" font-size="15">Browser source animates</text>
+  <text x="856" y="274" fill="#DDE3FF" font-family="system-ui, sans-serif" font-size="15">+ plays audio on stream</text>
+  <rect x="96" y="392" width="1008" height="304" rx="20" fill="#111113"/>
+  <text x="136" y="446" fill="#6B7EFF" font-family="ui-monospace, monospace" font-size="14">DEVNET EVENT STREAM</text>
+  <text x="136" y="498" fill="#E9E9EB" font-family="ui-monospace, monospace" font-size="16">tx: 5k9W...p2Qv  |  0.50 SOL  |  status: confirmed  |  tts: ready (420ms)</text>
+  <text x="136" y="544" fill="#A1A4B0" font-family="ui-monospace, monospace" font-size="16">queue[0]: playing overlay + ElevenLabs stream on channel #obs-main</text>
+  <text x="136" y="590" fill="#A1A4B0" font-family="ui-monospace, monospace" font-size="16">next_slot: idle · waiting for next devnet signature</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#111113"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#18191D" stroke="#2D2F38" stroke-width="2"/>
+  <text x="96" y="108" fill="#EF4444" font-family="ui-monospace, monospace" font-size="14" font-weight="700">MEKETA · ETHIO SCAM SHIELD (OFFLINE ANDROID)</text>
+  <text x="96" y="156" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">On-Device SMS Threat Detector</text>
+  <!-- Phone Frame -->
+  <rect x="96" y="196" width="380" height="516" rx="34" fill="#0B0C0E" stroke="#32343D" stroke-width="2"/>
+  <rect x="122" y="232" width="328" height="444" rx="22" fill="#14161A"/>
+  <rect x="144" y="256" width="144" height="28" rx="14" fill="#22C55E" fill-opacity="0.18"/>
+  <text x="216" y="275" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="11" font-weight="700">OFFLINE ENGINE READY</text>
+  <rect x="144" y="308" width="284" height="164" rx="16" fill="#241316" stroke="#EF4444" stroke-opacity="0.5"/>
+  <text x="166" y="340" fill="#FCA5A5" font-family="ui-monospace, monospace" font-size="11" font-weight="700">HIGH RISK SMS FLAGGED</text>
+  <text x="166" y="374" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="600">"Urgent: Your mobile account is</text>
+  <text x="166" y="396" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="600">locked. Send PIN / verify link now"</text>
+  <text x="166" y="440" fill="#F87171" font-family="ui-monospace, monospace" font-size="12">Signals: Unverified sender + urgency</text>
+  <rect x="144" y="496" width="284" height="150" rx="16" fill="#1D1F26"/>
+  <text x="166" y="530" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11">SAFE MESSAGE VERIFIED</text>
+  <text x="166" y="564" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="15">Standard bank alert · Known shortcode</text>
+  <text x="166" y="608" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="12">0 bytes network used</text>
+  <!-- Right Explanation Panels -->
+  <rect x="520" y="196" width="584" height="236" rx="20" fill="#111113" stroke="#2D2F38"/>
+  <text x="556" y="246" fill="#6B7EFF" font-family="ui-monospace, monospace" font-size="13">WHY OFFLINE MATTERS</text>
+  <text x="556" y="294" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Zero mobile data required to catch</text>
+  <text x="556" y="330" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="26" font-weight="700">SMS phishing &amp; wallet impersonation.</text>
+  <text x="556" y="382" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="16">Inspects sender IDs, urgency phrases, and suspicious URLs locally.</text>
+
+  <rect x="520" y="458" width="584" height="254" rx="20" fill="#2B45FF"/>
+  <text x="556" y="510" fill="#D5DCFF" font-family="ui-monospace, monospace" font-size="13">OPEN SOURCE REPOSITORY</text>
+  <text x="556" y="564" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="30" font-weight="800">amayukf / Meketa-scam-shield</text>
+  <text x="556" y="612" fill="#E9ECFF" font-family="system-ui, sans-serif" font-size="16">INSA Summer Camp project · Android + local NLP heuristics</text>
+  <text x="556" y="662" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="14">github.com/amayukf/Meketa-scam-shield ↗</text>
+</svg>

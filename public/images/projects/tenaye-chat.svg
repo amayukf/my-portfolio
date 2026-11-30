@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#111113"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#18191D" stroke="#2D2F38" stroke-width="2"/>
+  <text x="96" y="108" fill="#6B7EFF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">TENAYE INFO · BILINGUAL AI Q&amp;A + PHARMACY FINDER</text>
+  <rect x="96" y="160" width="1008" height="240" rx="20" fill="#111113" stroke="#2D2F38"/>
+  <text x="136" y="216" fill="#A1A4B0" font-family="ui-monospace, monospace" font-size="12">USER QUESTION (AMHARIC / ENGLISH)</text>
+  <text x="136" y="264" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="600">"ይህን መድኃኒት ከምግብ በፊት ወይስ በኋላ ነው የሚወሰደው?"</text>
+  <text x="136" y="308" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="16">Grounded AI response explains timing, storage, and safety warnings clearly.</text>
+  <rect x="96" y="432" width="1008" height="240" rx="20" fill="#2B45FF"/>
+  <text x="136" y="488" fill="#D5DCFF" font-family="ui-monospace, monospace" font-size="12">PHARMACY DISCOVERY</text>
+  <text x="136" y="544" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="30" font-weight="800">Drug Name Search + Map Directions</text>
+  <text x="136" y="592" fill="#E9ECFF" font-family="system-ui, sans-serif" font-size="17">Designed for everyday accessibility across mobile &amp; desktop browsers.</text>
+</svg>

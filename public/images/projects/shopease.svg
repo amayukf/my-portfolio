@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#E9E9EB"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#FFFFFF" stroke="#D1D3DA" stroke-width="2"/>
+  <text x="96" y="108" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">SHOPEASE · FLUTTER &amp; DART E-COMMERCE APP</text>
+  <!-- Phone 1 -->
+  <rect x="170" y="150" width="360" height="560" rx="40" fill="#111113"/>
+  <rect x="190" y="174" width="320" height="512" rx="28" fill="#F8F9FB"/>
+  <text x="220" y="224" fill="#111113" font-family="system-ui, sans-serif" font-size="24" font-weight="800">ShopEase</text>
+  <rect x="220" y="248" width="84" height="28" rx="14" fill="#2B45FF"/>
+  <text x="262" y="266" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">All</text>
+  <rect x="314" y="248" width="92" height="28" rx="14" fill="#E5E7EB"/>
+  <text x="360" y="266" text-anchor="middle" fill="#111113" font-family="system-ui, sans-serif" font-size="12">Tech</text>
+  <rect x="220" y="296" width="260" height="170" rx="16" fill="#FFFFFF" stroke="#D1D3DA"/>
+  <text x="242" y="346" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="11">FAKE STORE API</text>
+  <text x="242" y="382" fill="#111113" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Catalog Item Card</text>
+  <text x="242" y="414" fill="#52545E" font-family="system-ui, sans-serif" font-size="13">Cached image + Add to Cart</text>
+  <rect x="220" y="486" width="260" height="160" rx="16" fill="#111113"/>
+  <text x="242" y="536" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Reactive Cart State</text>
+  <text x="242" y="568" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="13">Quantity steppers &amp; totals</text>
+  <!-- Phone 2 -->
+  <rect x="650" y="150" width="360" height="560" rx="40" fill="#111113"/>
+  <rect x="670" y="174" width="320" height="512" rx="28" fill="#FFFFFF"/>
+  <text x="700" y="226" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">CART SUMMARY</text>
+  <text x="700" y="268" fill="#111113" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Checkout Sheet</text>
+  <rect x="700" y="300" width="260" height="220" rx="16" fill="#F4F5F7" stroke="#D1D3DA"/>
+  <text x="724" y="352" fill="#111113" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Flutter Material UI</text>
+  <text x="724" y="386" fill="#52545E" font-family="system-ui, sans-serif" font-size="14">Clean repository separation</text>
+  <text x="724" y="416" fill="#52545E" font-family="system-ui, sans-serif" font-size="14">for REST endpoints.</text>
+  <rect x="700" y="556" width="260" height="54" rx="14" fill="#2B45FF"/>
+  <text x="830" y="588" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Place Order</text>
+</svg>

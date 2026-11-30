@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#1C1612"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#251D18" stroke="#42332A" stroke-width="2"/>
+  <text x="96" y="108" fill="#F59E0B" font-family="ui-monospace, monospace" font-size="14" font-weight="700">COFFEE DRYING MONITOR · IDEEZA GROUP COMPETITION</text>
+  <text x="96" y="156" fill="#FAF7F5" font-family="system-ui, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">Washing Station Bed Telemetry</text>
+  <!-- 3 Bed Cards -->
+  <rect x="96" y="206" width="316" height="220" rx="18" fill="#17120E" stroke="#42332A"/>
+  <text x="128" y="248" fill="#B8A99E" font-family="ui-monospace, monospace" font-size="12">BED A · ZONE 1</text>
+  <text x="128" y="308" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="44" font-weight="800">12.4%</text>
+  <text x="128" y="344" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="13">MOISTURE TARGET · 24.8°C</text>
+  <rect x="128" y="368" width="140" height="28" rx="8" fill="#22C55E" fill-opacity="0.18"/>
+  <text x="198" y="387" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="11" font-weight="700">EVEN DRYING</text>
+
+  <rect x="442" y="206" width="316" height="220" rx="18" fill="#17120E" stroke="#F59E0B" stroke-width="2"/>
+  <text x="474" y="248" fill="#FCD34D" font-family="ui-monospace, monospace" font-size="12">BED B · ZONE 2</text>
+  <text x="474" y="308" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="44" font-weight="800">19.8%</text>
+  <text x="474" y="344" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="13">DELTA +7.4% · 29.1°C</text>
+  <rect x="474" y="368" width="180" height="28" rx="8" fill="#F59E0B"/>
+  <text x="564" y="387" text-anchor="middle" fill="#1C1612" font-family="ui-monospace, monospace" font-size="11" font-weight="800">ALERT: TURN BED</text>
+
+  <rect x="788" y="206" width="316" height="220" rx="18" fill="#17120E" stroke="#42332A"/>
+  <text x="820" y="248" fill="#B8A99E" font-family="ui-monospace, monospace" font-size="12">BED C · ZONE 3</text>
+  <text x="820" y="308" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="44" font-weight="800">13.1%</text>
+  <text x="820" y="344" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="13">MOISTURE TARGET · 25.0°C</text>
+  <rect x="820" y="368" width="140" height="28" rx="8" fill="#22C55E" fill-opacity="0.18"/>
+  <text x="890" y="387" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="11" font-weight="700">EVEN DRYING</text>
+
+  <!-- Moisture Curve -->
+  <rect x="96" y="458" width="1008" height="234" rx="20" fill="#17120E" stroke="#42332A"/>
+  <text x="132" y="504" fill="#B8A99E" font-family="ui-monospace, monospace" font-size="12">DRYING BED MOISTURE CURVE · MULTI-NODE COMPARISON</text>
+  <path d="M132 548C260 548 340 582 480 604C620 626 780 644 1060 652" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"/>
+  <path d="M132 536C260 538 350 546 480 554C620 562 780 582 1060 598" stroke="#F59E0B" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+</svg>

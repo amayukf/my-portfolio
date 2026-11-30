@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#E9E9EB"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#FFFFFF" stroke="#D1D3DA" stroke-width="2"/>
+  <text x="96" y="108" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">IDEEZA HARDWARE SYSTEM BLOCKS</text>
+  <rect x="96" y="170" width="480" height="220" rx="20" fill="#F4F5F7" stroke="#D1D3DA"/>
+  <text x="132" y="226" fill="#111113" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Solar + MPPT Power Bus</text>
+  <text x="132" y="272" fill="#52545E" font-family="system-ui, sans-serif" font-size="16">Deck-mounted photovoltaic panels charge battery pack</text>
+  <text x="132" y="300" fill="#52545E" font-family="system-ui, sans-serif" font-size="16">driving twin thruster ESCs and conveyor motor.</text>
+  <rect x="624" y="170" width="480" height="220" rx="20" fill="#F4F5F7" stroke="#D1D3DA"/>
+  <text x="660" y="226" fill="#111113" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Vision Guidance Loop</text>
+  <text x="660" y="272" fill="#52545E" font-family="system-ui, sans-serif" font-size="16">Forward camera flags dense green Enboch mats</text>
+  <text x="660" y="300" fill="#52545E" font-family="system-ui, sans-serif" font-size="16">and steers intake conveyor toward cluster centroid.</text>
+  <rect x="96" y="432" width="1008" height="250" rx="20" fill="#111113"/>
+  <text x="132" y="492" fill="#6B7EFF" font-family="ui-monospace, monospace" font-size="14">AUTONOMOUS HARVEST CYCLE</text>
+  <text x="132" y="548" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Scan Surface → Lock Hyacinth Cluster → Engage Conveyor → Return to Shore</text>
+  <text x="132" y="600" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="16">Built for rapid deployment on infested freshwater shorelines in Ethiopia.</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#E9E9EB"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#FFFFFF" stroke="#D1D3DA" stroke-width="2"/>
+  <text x="96" y="112" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">FOCUS AUWC · AMBO UNIVERSITY WOLISO CAMPUS</text>
+  <text x="96" y="192" fill="#111113" font-family="system-ui, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.5">Campus Student Fellowship</text>
+  <text x="96" y="236" fill="#52545E" font-family="system-ui, sans-serif" font-size="20">Weekly gatherings, campus announcements, and student resources at AUWC.</text>
+  <rect x="96" y="292" width="320" height="240" rx="18" fill="#2B45FF"/>
+  <text x="128" y="346" fill="#D5DCFF" font-family="ui-monospace, monospace" font-size="12">WEEKLY SCHEDULE</text>
+  <text x="128" y="396" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Fellowship &amp; Study</text>
+  <text x="128" y="438" fill="#E9ECFF" font-family="system-ui, sans-serif" font-size="15">Fast mobile access on campus Wi-Fi &amp; data.</text>
+  <rect x="444" y="292" width="320" height="240" rx="18" fill="#F4F5F7" stroke="#D1D3DA"/>
+  <text x="476" y="346" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="12">SMALL GROUPS</text>
+  <text x="476" y="396" fill="#111113" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Student Directory</text>
+  <text x="476" y="438" fill="#52545E" font-family="system-ui, sans-serif" font-size="15">Easy onboarding for 1st-year campus arrivals.</text>
+  <rect x="792" y="292" width="312" height="240" rx="18" fill="#111113"/>
+  <text x="824" y="346" fill="#6B7EFF" font-family="ui-monospace, monospace" font-size="12">RESOURCES</text>
+  <text x="824" y="396" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Events &amp; Media</text>
+  <text x="824" y="438" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="15">Centralized announcements and contact links.</text>
+</svg>

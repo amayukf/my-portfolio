@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#E9E9EB"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#FFFFFF" stroke="#D1D3DA" stroke-width="2"/>
+  <text x="96" y="108" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">TEGAGN (ጠጋኝ) · SERVICE MARKETPLACE</text>
+  <text x="96" y="160" fill="#111113" font-family="system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-1">Find Trusted Local Technicians</text>
+  <!-- Search Bar -->
+  <rect x="96" y="196" width="640" height="60" rx="14" fill="#F4F5F7" stroke="#D1D3DA"/>
+  <text x="128" y="232" fill="#52545E" font-family="system-ui, sans-serif" font-size="16">Search: Plumber, Electrician, Builder near Woliso / Addis...</text>
+  <rect x="756" y="196" width="150" height="60" rx="14" fill="#2B45FF"/>
+  <text x="831" y="232" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Search</text>
+  <!-- Trade Cards -->
+  <rect x="96" y="294" width="312" height="196" rx="18" fill="#F8F9FB" stroke="#E0E2E7"/>
+  <rect x="124" y="322" width="84" height="26" rx="13" fill="#2B45FF" fill-opacity="0.12"/>
+  <text x="166" y="340" text-anchor="middle" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">PLUMBER</text>
+  <text x="124" y="388" fill="#111113" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Pipe &amp; Water Fix</text>
+  <text x="124" y="422" fill="#52545E" font-family="system-ui, sans-serif" font-size="14">Verified ID · Direct Call &amp; Booking</text>
+  <rect x="124" y="444" width="120" height="28" rx="8" fill="#111113"/>
+  <text x="184" y="463" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Book Trade</text>
+
+  <rect x="444" y="294" width="312" height="196" rx="18" fill="#F8F9FB" stroke="#E0E2E7"/>
+  <rect x="472" y="322" width="112" height="26" rx="13" fill="#2B45FF" fill-opacity="0.12"/>
+  <text x="528" y="340" text-anchor="middle" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">ELECTRICIAN</text>
+  <text x="472" y="388" fill="#111113" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Home Wiring</text>
+  <text x="472" y="422" fill="#52545E" font-family="system-ui, sans-serif" font-size="14">Breaker, Socket &amp; Lighting Repair</text>
+  <rect x="472" y="444" width="120" height="28" rx="8" fill="#111113"/>
+  <text x="532" y="463" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Book Trade</text>
+
+  <rect x="792" y="294" width="312" height="196" rx="18" fill="#F8F9FB" stroke="#E0E2E7"/>
+  <rect x="820" y="322" width="84" height="26" rx="13" fill="#2B45FF" fill-opacity="0.12"/>
+  <text x="862" y="340" text-anchor="middle" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">BUILDER</text>
+  <text x="820" y="388" fill="#111113" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Masonry &amp; Tile</text>
+  <text x="820" y="422" fill="#52545E" font-family="system-ui, sans-serif" font-size="14">Small Renovations &amp; Concrete</text>
+  <rect x="820" y="444" width="120" height="28" rx="8" fill="#111113"/>
+  <text x="880" y="463" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Book Trade</text>
+
+  <!-- Bottom status strip -->
+  <rect x="96" y="526" width="1008" height="170" rx="18" fill="#111113"/>
+  <text x="136" y="578" fill="#6B7EFF" font-family="ui-monospace, monospace" font-size="13">INSA SUMMER CAMP · MOBILE + WEB PLATFORM</text>
+  <text x="136" y="624" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Request → Match Nearby Technician → Track Completion</text>
+  <text x="136" y="660" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="15">Built for fast service discovery in Ethiopian neighborhoods.</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#111113"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#18191D" stroke="#2B2D35" stroke-width="2"/>
+  <!-- Window bar -->
+  <circle cx="92" cy="88" r="7" fill="#32343D"/>
+  <circle cx="116" cy="88" r="7" fill="#32343D"/>
+  <circle cx="140" cy="88" r="7" fill="#32343D"/>
+  <rect x="440" y="75" width="320" height="26" rx="13" fill="#111113" stroke="#2B2D35"/>
+  <text x="600" y="92" text-anchor="middle" fill="#8C8F9B" font-family="ui-monospace, monospace" font-size="12">solstream.devnet / overlay</text>
+  <!-- Left Tip Card -->
+  <rect x="88" y="148" width="440" height="540" rx="20" fill="#111113" stroke="#2B2D35"/>
+  <rect x="120" y="180" width="118" height="28" rx="14" fill="#2B45FF" fill-opacity="0.18"/>
+  <text x="179" y="198" text-anchor="middle" fill="#6B7EFF" font-family="ui-monospace, monospace" font-size="12" font-weight="600">SOLANA DEVNET</text>
+  <text x="120" y="254" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">Send Stream Tip</text>
+  <text x="120" y="286" fill="#8C8F9B" font-family="system-ui, sans-serif" font-size="15">Triggers OBS overlay + ElevenLabs voice</text>
+  <!-- Amount pills -->
+  <rect x="120" y="324" width="110" height="54" rx="12" fill="#1E2028" stroke="#2B2D35"/>
+  <text x="175" y="357" text-anchor="middle" fill="#E9E9EB" font-family="ui-monospace, monospace" font-size="16" font-weight="600">0.25 SOL</text>
+  <rect x="246" y="324" width="110" height="54" rx="12" fill="#2B45FF"/>
+  <text x="301" y="357" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="16" font-weight="700">0.50 SOL</text>
+  <rect x="372" y="324" width="118" height="54" rx="12" fill="#1E2028" stroke="#2B2D35"/>
+  <text x="431" y="357" text-anchor="middle" fill="#E9E9EB" font-family="ui-monospace, monospace" font-size="16" font-weight="600">1.00 SOL</text>
+  <!-- Message box -->
+  <rect x="120" y="404" width="370" height="118" rx="14" fill="#18191D" stroke="#2B2D35"/>
+  <text x="142" y="438" fill="#8C8F9B" font-family="ui-monospace, monospace" font-size="12">VOICE MESSAGE</text>
+  <text x="142" y="472" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="16">"Clean build on devnet! Keep shipping."</text>
+  <!-- CTA -->
+  <rect x="120" y="556" width="370" height="60" rx="14" fill="#2B45FF"/>
+  <text x="305" y="592" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Confirm &amp; Trigger Voice Alert</text>
+  <!-- Right OBS Overlay Stage -->
+  <rect x="564" y="148" width="548" height="540" rx="20" fill="#0C0D10" stroke="#2B2D35"/>
+  <text x="600" y="192" fill="#8C8F9B" font-family="ui-monospace, monospace" font-size="12">OBS BROWSER SOURCE · 1920×1080</text>
+  <circle cx="1062" cy="187" r="6" fill="#22C55E"/>
+  <text x="1044" y="191" text-anchor="end" fill="#22C55E" font-family="ui-monospace, monospace" font-size="12">LIVE</text>
+  <!-- Alert Toast -->
+  <rect x="614" y="256" width="448" height="196" rx="20" fill="#2B45FF"/>
+  <text x="646" y="302" fill="#D5DCFF" font-family="ui-monospace, monospace" font-size="13" font-weight="600">INCOMING SOL TIP · VOICE ACTIVE</text>
+  <text x="646" y="352" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="32" font-weight="800">+0.50 SOL from @builder</text>
+  <text x="646" y="394" fill="#E9ECFF" font-family="system-ui, sans-serif" font-size="17">"Clean build on devnet! Keep shipping."</text>
+  <!-- Audio waveform -->
+  <rect x="614" y="488" width="448" height="148" rx="16" fill="#18191D" stroke="#2B2D35"/>
+  <text x="642" y="524" fill="#8C8F9B" font-family="ui-monospace, monospace" font-size="12">ELEVENLABS TTS · QUEUE [01]</text>
+  <rect x="642" y="556" width="8" height="36" rx="4" fill="#2B45FF"/>
+  <rect x="662" y="542" width="8" height="64" rx="4" fill="#2B45FF"/>
+  <rect x="682" y="550" width="8" height="48" rx="4" fill="#6B7EFF"/>
+  <rect x="702" y="534" width="8" height="80" rx="4" fill="#2B45FF"/>
+  <rect x="722" y="546" width="8" height="56" rx="4" fill="#6B7EFF"/>
+  <rect x="742" y="530" width="8" height="88" rx="4" fill="#2B45FF"/>
+  <rect x="762" y="552" width="8" height="44" rx="4" fill="#6B7EFF"/>
+  <rect x="782" y="540" width="8" height="68" rx="4" fill="#2B45FF"/>
+  <rect x="802" y="556" width="8" height="36" rx="4" fill="#4B5563"/>
+  <rect x="822" y="548" width="8" height="52" rx="4" fill="#2B45FF"/>
+  <rect x="842" y="538" width="8" height="72" rx="4" fill="#6B7EFF"/>
+  <rect x="862" y="554" width="8" height="40" rx="4" fill="#2B45FF"/>
+  <rect x="882" y="560" width="8" height="28" rx="4" fill="#4B5563"/>
+  <rect x="902" y="544" width="8" height="60" rx="4" fill="#2B45FF"/>
+  <rect x="922" y="552" width="8" height="44" rx="4" fill="#6B7EFF"/>
+  <rect x="942" y="558" width="8" height="32" rx="4" fill="#4B5563"/>
+</svg>

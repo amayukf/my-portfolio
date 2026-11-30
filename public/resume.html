@@ -2,42 +2,123 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amayu Kaba — Resume</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #111; line-height: 1.5; }
-    h1 { margin-bottom: 0.25rem; }
-    h2 { margin-top: 1.5rem; border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; font-size: 1.1rem; }
-    .meta { color: #555; font-size: 0.95rem; }
-    ul { padding-left: 1.25rem; }
-    @media print { body { margin: 0; } }
+    :root {
+      --bg: #E9E9EB;
+      --card: #FFFFFF;
+      --ink: #111113;
+      --muted: #52545E;
+      --accent: #2B45FF;
+      --border: #D8DAE0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      margin: 0;
+      padding: 2rem 1rem;
+      line-height: 1.55;
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      border-radius: 16px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+    }
+    h1 { margin: 0; font-size: 2rem; letter-spacing: -0.04em; }
+    .role { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-top: 0.25rem; }
+    .meta { color: var(--muted); font-size: 0.875rem; margin: 0.5rem 0 0; }
+    .meta a { color: var(--accent); text-decoration: none; }
+    .print-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    h2 {
+      margin: 1.75rem 0 0.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    p, li { font-size: 0.9375rem; color: #262830; }
+    ul { padding-left: 1.15rem; margin: 0.4rem 0; }
+    li { margin-bottom: 0.45rem; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { border: none; padding: 0; }
+      .print-btn { display: none; }
+    }
   </style>
 </head>
 <body>
-  <h1>Amayu Kaba</h1>
-  <p class="meta">Information Technology Student · Full-Stack Developer</p>
-  <p class="meta">
-    ameyukeba@gmail.com ·
-    <a href="https://github.com/amayukf">github.com/amayukf</a> ·
-    <a href="https://www.linkedin.com/in/ameyu-keba">LinkedIn</a>
-  </p>
+  <main class="sheet">
+    <header class="top">
+      <div>
+        <h1>Amayu Kaba <span style="font-weight:400;color:#52545E;font-size:1.1rem;">(Ameyu Keba)</span></h1>
+        <p class="role">Full-Stack &amp; Mobile Developer · 3rd-Year IT Student</p>
+        <p class="meta">
+          Ambo University Woliso Campus, Ethiopia ·
+          <a href="mailto:ameyukeba@gmail.com">ameyukeba@gmail.com</a> ·
+          <a href="https://github.com/amayukf">github.com/amayukf</a> ·
+          <a href="https://www.linkedin.com/in/ameyu-keba">LinkedIn</a> ·
+          <a href="https://www.amayukf.app">amayukf.app</a>
+        </p>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </header>
 
-  <h2>Summary</h2>
-  <p>IT student who builds and deploys full-stack web applications. 25+ public repositories, 15+ live deployments. React/TypeScript, Django/Python.</p>
+    <section>
+      <h2>Summary</h2>
+      <p>I build web and mobile products end to end — and ship them. 3rd-year Information Technology student at Ambo University Woliso Campus, building AI-integrated applications for practical Ethiopian challenges across web, mobile, and IoT.</p>
+    </section>
 
-  <h2>Technical Skills</h2>
-  <p><strong>Frontend:</strong> React, TypeScript, Next.js, Tailwind CSS</p>
-  <p><strong>Backend:</strong> Python, Django, FastAPI, REST APIs, JWT</p>
-  <p><strong>Tools:</strong> Git, GitHub, Vercel, Netlify, Render</p>
+    <section>
+      <h2>Technical Skills</h2>
+      <p><strong>Strong:</strong> React, Next.js, TypeScript, Tailwind CSS, Python, Django / DRF, REST APIs, Git &amp; GitHub</p>
+      <p><strong>Comfortable:</strong> Flutter / Dart, FastAPI, PostgreSQL, Supabase, Framer Motion, JWT Auth, Vercel &amp; Render</p>
+      <p><strong>Learning:</strong> GSAP, Solana Web3 Tooling, Embedded IoT Telemetry (IDEEZA), System Design</p>
+    </section>
 
-  <h2>Featured Projects</h2>
-  <ul>
-    <li><strong>GiftyTech Ethiopia</strong> — Premium retail website (React, TypeScript, 4★)</li>
-    <li><strong>Woliso Blood Donation</strong> — Django REST + React donation platform</li>
-    <li><strong>EduHub LMS</strong> — Learning management system with Supabase auth</li>
-    <li><strong>Exit Exam Checker</strong> — University result lookup tool</li>
-  </ul>
+    <section>
+      <h2>Selected Projects</h2>
+      <ul>
+        <li><strong>SolStream</strong> (DEV3PACK Hackathon) — Solana devnet tipping with OBS browser overlays and ElevenLabs AI voice alerts.</li>
+        <li><strong>Water Hyacinth (Enboch) Boat</strong> (IDEEZA Hackathon) — Solar-powered autonomous vessel detecting and collecting invasive water hyacinth.</li>
+        <li><strong>Tegagn (ጠጋኝ)</strong> (INSA Summer Camp) — Mobile and web service marketplace connecting households with plumbers, electricians, and builders.</li>
+        <li><strong>Ethio Scam Shield (Meketa)</strong> (INSA Summer Camp) — Offline Android SMS scam-detection app (<a href="https://github.com/amayukf/Meketa-scam-shield">GitHub</a>).</li>
+        <li><strong>Tenaye Info</strong> — Bilingual (English + Amharic) AI medicine identification, pharmacy locator, and guidance app.</li>
+        <li><strong>GiftyTech Ethiopia</strong> — Commercial storefront with 95+ Lighthouse score (<a href="https://gifty-tech.vercel.app">gifty-tech.vercel.app</a>).</li>
+        <li><strong>Woliso Blood Management</strong> — Django REST + React 19 donor dispatch platform (<a href="https://blood-donation-frontend-rxfc.onrender.com/">Render</a>).</li>
+      </ul>
+    </section>
 
-  <h2>Education</h2>
-  <p><strong>Information Technology</strong> — University Studies (2023 — Present)</p>
+    <section>
+      <h2>Education &amp; Leadership</h2>
+      <ul>
+        <li><strong>B.Sc. in Information Technology</strong> — Ambo University Woliso Campus (3rd Year)</li>
+        <li><strong>Founder, AUWC Developer Club</strong> — Teaching beginners to build and ship software with AI coding agents.</li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>

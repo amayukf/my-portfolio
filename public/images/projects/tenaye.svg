@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#E9E9EB"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#FFFFFF" stroke="#D1D3DA" stroke-width="2"/>
+  <text x="96" y="108" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">TENAYE INFO · BILINGUAL AI MEDICINE ASSISTANT</text>
+  <rect x="860" y="84" width="244" height="36" rx="18" fill="#F4F5F7" stroke="#D1D3DA"/>
+  <rect x="864" y="88" width="116" height="28" rx="14" fill="#2B45FF"/>
+  <text x="922" y="107" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">English</text>
+  <text x="1040" y="107" text-anchor="middle" fill="#111113" font-family="system-ui, sans-serif" font-size="13" font-weight="600">አማርኛ</text>
+
+  <text x="96" y="172" fill="#111113" font-family="system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-1">Identify Medicine &amp; Find Pharmacies</text>
+  <!-- Left upload box -->
+  <rect x="96" y="216" width="480" height="472" rx="20" fill="#F4F5F7" stroke="#2B45FF" stroke-width="2" stroke-dasharray="10 8"/>
+  <rect x="276" y="340" width="120" height="120" rx="28" fill="#2B45FF" fill-opacity="0.12"/>
+  <text x="336" y="410" text-anchor="middle" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="22" font-weight="700">SCAN</text>
+  <text x="336" y="502" text-anchor="middle" fill="#111113" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Upload Medicine Package Photo</text>
+  <text x="336" y="536" text-anchor="middle" fill="#52545E" font-family="system-ui, sans-serif" font-size="15">Extracts active ingredient, usage &amp; precautions</text>
+  <!-- Right Result Card -->
+  <rect x="612" y="216" width="492" height="226" rx="20" fill="#111113"/>
+  <text x="648" y="262" fill="#6B7EFF" font-family="ui-monospace, monospace" font-size="12">DETECTED FORMULATION</text>
+  <text x="648" y="308" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Amoxicillin 500mg Capsules</text>
+  <text x="648" y="346" fill="#A1A4B0" font-family="system-ui, sans-serif" font-size="15">Antibiotic · Bilingual guidance ready (EN / አማርኛ)</text>
+  <text x="648" y="396" fill="#E9ECFF" font-family="ui-monospace, monospace" font-size="13">Note: Always confirm dosage with a licensed pharmacist.</text>
+  <!-- Pharmacy Locator -->
+  <rect x="612" y="468" width="492" height="220" rx="20" fill="#F8F9FB" stroke="#D1D3DA"/>
+  <text x="648" y="514" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">PHARMACY LOCATOR &amp; AI CHAT</text>
+  <text x="648" y="558" fill="#111113" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Nearby Registered Pharmacies</text>
+  <text x="648" y="594" fill="#52545E" font-family="system-ui, sans-serif" font-size="15">Filter open hours, distance &amp; ask questions in Amharic</text>
+  <rect x="648" y="618" width="210" height="40" rx="10" fill="#2B45FF"/>
+  <text x="753" y="643" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Open AI Assistant</text>
+</svg>

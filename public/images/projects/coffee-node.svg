@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#E9E9EB"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#FFFFFF" stroke="#D1D3DA" stroke-width="2"/>
+  <text x="96" y="108" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">IDEEZA HARDWARE NODE · COFFEE DRYING MONITOR</text>
+  <rect x="96" y="168" width="480" height="500" rx="20" fill="#F4F5F7" stroke="#D1D3DA"/>
+  <text x="132" y="220" fill="#111113" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Probe Array Architecture</text>
+  <text x="132" y="268" fill="#52545E" font-family="system-ui, sans-serif" font-size="16">• Capacitive moisture probe per bed zone</text>
+  <text x="132" y="306" fill="#52545E" font-family="system-ui, sans-serif" font-size="16">• Ambient &amp; bean-layer temperature thermistor</text>
+  <text x="132" y="344" fill="#52545E" font-family="system-ui, sans-serif" font-size="16">• Variance threshold check flags uneven drying</text>
+  <rect x="616" y="168" width="488" height="500" rx="20" fill="#111113"/>
+  <text x="652" y="220" fill="#6B7EFF" font-family="ui-monospace, monospace" font-size="13">UNEVEN DRYING RULE</text>
+  <text x="652" y="274" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="17">if max(beds.moisture) - min(beds.moisture) &gt; 4.5%:</text>
+  <text x="652" y="312" fill="#FCD34D" font-family="ui-monospace, monospace" font-size="17">  trigger_station_alert("Turn Coffee Bed")</text>
+</svg>

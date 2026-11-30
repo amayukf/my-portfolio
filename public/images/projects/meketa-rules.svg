@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#E9E9EB"/>
+  <rect x="48" y="48" width="1104" height="704" rx="28" fill="#FFFFFF" stroke="#D1D3DA" stroke-width="2"/>
+  <text x="96" y="112" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">MEKETA OFFLINE DETECTION PIPELINE</text>
+  <rect x="96" y="168" width="316" height="492" rx="20" fill="#F4F5F7" stroke="#D1D3DA"/>
+  <text x="128" y="220" fill="#111113" font-family="system-ui, sans-serif" font-size="24" font-weight="700">1. SMS Broadcast</text>
+  <text x="128" y="260" fill="#52545E" font-family="system-ui, sans-serif" font-size="15">Android receiver reads sender</text>
+  <text x="128" y="286" fill="#52545E" font-family="system-ui, sans-serif" font-size="15">and body strictly on-device.</text>
+  <rect x="442" y="168" width="316" height="492" rx="20" fill="#F4F5F7" stroke="#D1D3DA"/>
+  <text x="474" y="220" fill="#111113" font-family="system-ui, sans-serif" font-size="24" font-weight="700">2. Local Scoring</text>
+  <text x="474" y="260" fill="#52545E" font-family="system-ui, sans-serif" font-size="15">Matches Ethiopian scam</text>
+  <text x="474" y="286" fill="#52545E" font-family="system-ui, sans-serif" font-size="15">patterns, fake links &amp; spoofed IDs.</text>
+  <rect x="788" y="168" width="316" height="492" rx="20" fill="#111113"/>
+  <text x="820" y="220" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="700">3. Explainable Alert</text>
+  <text x="820" y="260" fill="#A1A4B0" font-family="system-ui, sans-serif" font-size="15">Shows plain-language reason</text>
+  <text x="820" y="286" fill="#A1A4B0" font-family="system-ui, sans-serif" font-size="15">before user clicks or replies.</text>
+</svg>

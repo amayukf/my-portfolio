@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#E9E9EB"/>
+  <rect x="380" y="60" width="440" height="680" rx="46" fill="#111113"/>
+  <rect x="404" y="90" width="392" height="620" rx="34" fill="#FFFFFF"/>
+  <text x="440" y="150" fill="#2B45FF" font-family="ui-monospace, monospace" font-size="13" font-weight="700">TEGAGN MOBILE</text>
+  <text x="440" y="196" fill="#111113" font-family="system-ui, sans-serif" font-size="28" font-weight="800">Active Request</text>
+  <rect x="440" y="230" width="320" height="140" rx="16" fill="#F4F5F7" stroke="#E0E2E7"/>
+  <text x="466" y="272" fill="#111113" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Electrical Inspection</text>
+  <text x="466" y="304" fill="#52545E" font-family="system-ui, sans-serif" font-size="14">Trade: Electrician · Status: Accepted</text>
+  <rect x="466" y="324" width="120" height="28" rx="8" fill="#2B45FF"/>
+  <text x="526" y="343" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="11" font-weight="700">ON THE WAY</text>
+  <rect x="440" y="400" width="320" height="120" rx="16" fill="#111113"/>
+  <text x="466" y="446" fill="#6B7EFF" font-family="ui-monospace, monospace" font-size="12">JOB CHECKLIST</text>
+  <text x="466" y="484" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16">1. Issue submitted · 2. Matched · 3. Done</text>
+</svg>
