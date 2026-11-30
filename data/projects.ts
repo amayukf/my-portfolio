@@ -20,7 +20,9 @@ export interface ProjectCaseStudy {
   learned: string[]
   github?: string
   isPrivateRepo?: boolean
+  repoBadgeLabel?: string
   liveDemo?: string
+  liveLabel?: string
   needsScreenshot: boolean
   needsLinks: boolean
   accentTint: string
@@ -153,14 +155,16 @@ export const projects: ProjectCaseStudy[] = [
       'Coordinating mechanical CAD, power routing, and software detection pipelines under hackathon time limits.',
     ],
     github: undefined,
-    liveDemo: undefined,
-    needsScreenshot: true,
-    needsLinks: true,
+    repoBadgeLabel: 'Hardware on IDEEZA',
+    liveDemo: 'https://www.ideeza.com/project/14535',
+    liveLabel: 'View on IDEEZA',
+    needsScreenshot: false,
+    needsLinks: false,
     accentTint: '#1E6B52',
     mockupVariant: 'enboch',
-    thumbnail: '/images/projects/enboch.svg',
+    thumbnail: '/images/projects/enboch-live.png',
     gallery: [
-      { src: '/images/projects/enboch.svg', caption: 'Autonomous vessel telemetry & vision target overlay' },
+      { src: '/images/projects/enboch-live.png', caption: 'IDEEZA 3D hardware render — solar twin-hull collector (ideeza.com/project/14535)' },
       { src: '/images/projects/enboch-arch.svg', caption: 'Solar power & collection conveyor system diagram' },
     ],
   },

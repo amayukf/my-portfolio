@@ -130,7 +130,7 @@ export function CaseStudyView({
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#2B45FF] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1E36E0]"
                     >
                       <ExternalLink size={13} />
-                      <span>Live demo</span>
+                      <span>{project.liveLabel ?? 'Live demo'}</span>
                     </a>
                   ) : (
                     <span className="inline-flex items-center rounded-full border border-[var(--border)] px-3 py-1.5 font-mono text-[11px] text-[var(--ink-subtle)]">
@@ -150,7 +150,7 @@ export function CaseStudyView({
                     </a>
                   ) : (
                     <span className="inline-flex items-center rounded-full border border-[var(--border)] px-3 py-1.5 font-mono text-[11px] text-[var(--ink-subtle)]">
-                      {project.isPrivateRepo ? 'Private repo' : 'Repo [CONFIRM]'}
+                      {project.repoBadgeLabel ?? (project.isPrivateRepo ? 'Private repo' : 'Repo [CONFIRM]')}
                     </span>
                   )}
                 </div>
@@ -279,7 +279,7 @@ export function CaseStudyView({
                     rel="noopener noreferrer"
                     className="inline-flex h-11 items-center gap-2 rounded-full bg-[#2B45FF] px-5 text-xs font-semibold text-white transition hover:bg-[#1E36E0]"
                   >
-                    <span>Live demo</span>
+                    <span>{project.liveLabel ?? 'Live demo'}</span>
                     <ArrowUpRight size={15} />
                   </a>
                 )}
