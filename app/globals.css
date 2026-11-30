@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #E9E9EB;
+  --surface: #F4F4F6;
+  --surface-elevated: #FFFFFF;
+  --ink: #111113;
+  --ink-muted: #555864;
+  --ink-subtle: #888B98;
+  --accent: #2B45FF;
+  --accent-hover: #1E36E0;
+  --accent-soft: rgba(43, 69, 255, 0.1);
+  --accent-pale: rgba(43, 69, 255, 0.16);
+  --border: rgba(17, 17, 19, 0.11);
+  --border-strong: rgba(17, 17, 19, 0.22);
+}
+
+html.dark {
+  --bg: #0C0D10;
+  --surface: #14161B;
+  --surface-elevated: #1A1D24;
+  --ink: #F2F2F5;
+  --ink-muted: #9FA3B2;
+  --ink-subtle: #686C7A;
+  --accent: #4B63FF;
+  --accent-hover: #5E74FF;
+  --accent-soft: rgba(75, 99, 255, 0.16);
+  --accent-pale: rgba(75, 99, 255, 0.22);
+  --border: rgba(242, 242, 245, 0.11);
+  --border-strong: rgba(242, 242, 245, 0.24);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  ::selection {
+    background-color: #2B45FF;
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(43, 69, 255, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(43, 69, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

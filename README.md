@@ -1,123 +1,57 @@
 # Amayu Kaba — Portfolio
 
-A premium, production-ready developer portfolio built with React, TypeScript, Tailwind CSS, Framer Motion, and Lucide Icons.
+Personal portfolio for **Amayu Kaba** (`Ameyu Keba`), a 3rd-year Information Technology student at **Ambo University Woliso Campus** building web, mobile, and AI-integrated products.
 
-## Features
+Live site: [amayukf.app](https://www.amayukf.app)
 
-- Modern 2026 dark theme with glassmorphism
-- Smooth scroll animations via Framer Motion
-- Mobile-first responsive design
-- SEO optimized with Open Graph and JSON-LD structured data
-- Accessible navigation and form labels
-- GitHub analytics integration (contribution graph, stats, streak)
-- Featured projects with live demo links
+## Stack
 
-## Tech Stack
+- **Framework:** Next.js (App Router, TypeScript strict)
+- **Styling:** Tailwind CSS v4 (Light default `#E9E9EB` + Dark toggle, `#2B45FF` electric blue accent)
+- **Typography:** `Inter Tight`, `Inter`, and `JetBrains Mono` via `next/font/google`
+- **Motion:** Framer Motion, GSAP (+ ScrollTrigger), Lenis smooth scroll
+- **Analytics:** `@vercel/analytics`
 
-- **React 19** + **TypeScript**
-- **Vite** for fast builds
-- **Tailwind CSS v4**
-- **Framer Motion** for animations
-- **Lucide React** for icons
+## Routes
+
+- `/` (`01 WORK`) — 3D S-curve project ribbon on desktop, vertical swipe carousel on mobile, category filters (`ALL / WEB / MOBILE / AI / HARDWARE`)
+- `/work/[slug]` — Individual case study pages (`Problem -> Solution -> Key features -> Stack -> What I learned`)
+- `/playground` (`02 PLAYGROUND`) — Multi-column parallax masonry grid with lightbox inspection
+- `/about` (`03 ABOUT`) — Filterable experience list, split display header, ranked technical stack (`Strong / Comfortable / Learning`), and build-time GitHub snapshot
+- `/achievements` (`04 ACHIEVEMENTS`) — Single-slide interactive milestone player with progress bar
+- `/contact` (`05 CONTACT`) — Live Addis Ababa clock, magnetic `SAY HELLO` CTA, copy-to-clipboard email, and validated contact form (`POST /api/contact`)
+- `/resume.html` — Printable resume sheet
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 18+
-- npm or pnpm
-
-### Installation
-
 ```bash
 npm install
-```
-
-### Development
-
-```bash
+cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-### Production Build
+## Environment Variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Optional (Recommended) | Resend API key for sending contact form emails |
+| `CONTACT_FROM_EMAIL` | Optional | Verified sender address for Resend (defaults to `Portfolio <onboarding@resend.dev>`) |
+| `CONTACT_TO_EMAIL` | Optional | Recipient inbox (defaults to `ameyukeba@gmail.com`) |
+| `FORMSPREE_ENDPOINT` | Optional fallback | Formspree endpoint URL used if `RESEND_API_KEY` is not set |
+
+## Adding Content Without Touching Components
+
+- **Projects:** Add an entry to `projects` in `data/projects.ts` and place thumbnail/gallery assets under `public/images/projects/`.
+- **Playground:** Append items to `playgroundItems` in `data/playground.ts`.
+- **Experience:** Add entries to `experiences` in `data/experience.ts`.
+- **Achievements / Testimonials:** Append items to `achievements` in `data/achievements.ts` (supports `type: 'achievement'` or `type: 'testimonial'`).
+
+## Verification
 
 ```bash
+npx tsc --noEmit
+npm run lint
 npm run build
-npm run preview
 ```
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── layout/       # Navbar, Footer
-│   ├── sections/     # Hero, About, Skills, Projects, etc.
-│   └── ui/           # Reusable UI primitives
-├── data/
-│   └── portfolio.ts  # All portfolio content (edit here)
-├── App.tsx
-├── main.tsx
-└── index.css
-```
-
-## Customization
-
-Edit `src/data/portfolio.ts` to update:
-
-- Personal info, bio, and social links
-- Skills categories
-- Featured projects
-- Experience timeline
-- Education and certifications
-
-Update `index.html` for SEO metadata and canonical URL.
-
-Replace the email placeholder in `portfolio.ts` with your real email.
-
-## Deploy to Vercel
-
-### Option 1: Vercel Dashboard
-
-1. Push this repository to GitHub
-2. Go to [vercel.com/new](https://vercel.com/new)
-3. Import your repository
-4. Vercel auto-detects Vite — no config needed
-5. Click **Deploy**
-
-### Option 2: Vercel CLI
-
-```bash
-npm i -g vercel
-vercel
-```
-
-Follow the prompts. For production:
-
-```bash
-vercel --prod
-```
-
-### Build Settings (auto-detected)
-
-| Setting          | Value       |
-| ---------------- | ----------- |
-| Framework        | Vite        |
-| Build Command    | `npm run build` |
-| Output Directory | `dist`      |
-| Install Command  | `npm install` |
-
-## Contact Form
-
-The contact form currently shows a success state on submit. To make it functional, integrate a service like:
-
-- [Formspree](https://formspree.io)
-- [Web3Forms](https://web3forms.com)
-- [EmailJS](https://www.emailjs.com)
-- A custom API route on Vercel
-
-## License
-
-MIT © Amayu Kaba
