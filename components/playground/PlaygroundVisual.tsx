@@ -70,6 +70,159 @@ export function PlaygroundVisual({
   }
 
   switch (item.id) {
+    case 'transfer-tally':
+      return (
+        <div className="border-b border-[var(--border)] bg-[#0F172A] p-5 text-white">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[#38BDF8]">
+            <span>RECEIPT OCR · DEDUP</span>
+            <span>{item.year}</span>
+          </div>
+          <div className="mt-4 space-y-2 font-mono text-[10px]">
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+              <span className="text-white/90">Telebirr · TX8491</span>
+              <span className="font-bold text-[#4ADE80]">VERIFIED</span>
+            </div>
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+              <span className="text-white/90">CBE · FT2604</span>
+              <span className="font-bold text-[#FBBF24]">DUPLICATE SKIPPED</span>
+            </div>
+          </div>
+        </div>
+      )
+
+    case 'stocksafe-pro':
+      return (
+        <div className="border-b border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--accent)]">
+            <span>OFFLINE POS · INDEXEDDB</span>
+            <span>{item.year}</span>
+          </div>
+          <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
+            <div className="flex items-center justify-between font-mono text-[10px] text-[var(--ink-muted)]">
+              <span>QUAGGA2 SCAN</span>
+              <span className="rounded bg-[#22C55E]/15 px-2 py-0.5 font-bold text-[#16A34A] dark:text-[#4ADE80]">
+                LOCAL ONLY
+              </span>
+            </div>
+            <div className="mt-2.5 flex h-8 items-center justify-center gap-1 rounded-lg bg-[#111113] px-3">
+              {[2, 4, 1, 3, 2, 5, 1, 2, 4, 1, 3, 2].map((w, idx) => (
+                <span
+                  key={idx}
+                  className="h-5 bg-white/85"
+                  style={{ width: `${w * 2}px` }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+
+    case 'concept-master':
+      return (
+        <div className="border-b border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--accent)]">
+            <span>GRADES 9–12 · AI TUTOR</span>
+            <span>{item.year}</span>
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-2 font-mono text-[10px]">
+            {['PHYSICS', 'CHEMISTRY', 'BIOLOGY', 'ENGLISH'].map((subj) => (
+              <div
+                key={subj}
+                className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-2 text-center font-semibold text-[var(--ink)]"
+              >
+                {subj}
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+
+    case 'crypto-alert-bot':
+      return (
+        <div className="border-b border-[var(--border)] bg-[#111113] p-5 text-white">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[#6B7EFF]">
+            <span>AIOGRAM · DEX ALERTS</span>
+            <span>{item.year}</span>
+          </div>
+          <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-3 font-mono text-[10px]">
+            <p className="text-white/60">/alert SOL &gt; threshold</p>
+            <p className="mt-1.5 font-semibold text-[#4ADE80]">
+              Telegram trigger armed · @ame_kt
+            </p>
+          </div>
+        </div>
+      )
+
+    case 'granthunter':
+      return (
+        <div className="border-b border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--accent)]">
+            <span>BUILDER GRANT RADAR</span>
+            <span>{item.year}</span>
+          </div>
+          <div className="mt-4 space-y-2">
+            <div className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-xs">
+              <span className="font-semibold text-[var(--ink)]">Open Source &amp; Web3</span>
+              <span className="font-mono text-[10px] text-[var(--accent)]">FILTER</span>
+            </div>
+            <div className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-xs">
+              <span className="font-semibold text-[var(--ink)]">Deadline Tracker</span>
+              <span className="font-mono text-[10px] text-[var(--ink-subtle)]">NEXT.JS</span>
+            </div>
+          </div>
+        </div>
+      )
+
+    case 'exit-exam-checker':
+      return (
+        <div className="border-b border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--ink-muted)]">
+            <span>STUDENT RESULT LOOKUP</span>
+            <span>{item.year}</span>
+          </div>
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-3">
+            <span className="font-mono text-xs text-[var(--ink-muted)]">ID / Registration</span>
+            <span className="rounded-full bg-[#2B45FF] px-3 py-1 font-mono text-[10px] font-bold text-white">
+              CHECK
+            </span>
+          </div>
+        </div>
+      )
+
+    case 'chat-webapp':
+      return (
+        <div className="border-b border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--accent)]">
+            <span>SOCKET.IO · PRESENCE</span>
+            <span>{item.year}</span>
+          </div>
+          <div className="mt-4 space-y-2 text-[11px]">
+            <div className="w-4/5 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-[var(--ink)]">
+              Realtime room synced
+            </div>
+            <div className="ml-auto w-3/4 rounded-xl bg-[#2B45FF] px-3 py-2 text-right text-white">
+              ● Online · MongoDB
+            </div>
+          </div>
+        </div>
+      )
+
+    case 'gifty-lotterybot':
+      return (
+        <div className="border-b border-[var(--border)] bg-[#141720] p-5 text-white">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[#6B7EFF]">
+            <span>TELEGRAF · DRIZZLE ORM</span>
+            <span>{item.year}</span>
+          </div>
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 font-mono text-[10px]">
+            <span>Wallet + Receipt Check</span>
+            <span className="rounded bg-[#2B45FF] px-2 py-0.5 font-bold text-white">
+              SQLite
+            </span>
+          </div>
+        </div>
+      )
+
     case 'mega-journal':
       return (
         <div className="border-b border-[var(--border)] bg-[#0E111A] p-5 text-white">
