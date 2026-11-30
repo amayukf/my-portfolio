@@ -21,43 +21,47 @@ export const experiences: ExperienceItem[] = [
   {
     id: 'auwc-dev-club',
     name: 'Ambo University Woliso Campus Developer Club',
-    role: 'Founder & Lead',
-    year: '2025 — Present',
+    role: 'Founder & Leader',
+    year: 'Oct 2025 — Present',
     category: 'Community',
     detail:
-      'Founded the campus developer club teaching beginners how to build and deploy real software using AI agents.',
-  },
-  {
-    id: 'sda-ai-camp',
-    name: 'Skills Development Agency (SDA) Industrial AI Camp',
-    role: 'Applicant / Qualification Selection ([CONFIRM])',
-    year: 'Nov 2026',
-    category: 'AI',
-    detail: 'Applied and entered qualification selection for industrial AI engineering training.',
+      'Founded the campus developer club in 2025, teaching beginners to build and deploy real software with AI agents.',
   },
   {
     id: 'dev3pack',
     name: 'DEV3PACK Hackathon',
-    role: 'SolStream Builder (Web / AI / Solana)',
+    role: '3rd Place · SolStream (Web / AI / Solana)',
     year: 'Nov 2026',
     category: 'AI',
-    detail: 'Shipped SolStream — Solana devnet tipping with OBS SSE overlays and ElevenLabs voice.',
+    detail:
+      'Placed 3rd shipping SolStream — non-custodial Solana devnet tipping with OBS SSE overlays and ElevenLabs voice.',
   },
   {
     id: 'ideeza-hackathon',
-    name: 'IDEEZA Hackathon & Competition',
-    role: 'Enboch Boat & Coffee Drying Monitor',
-    year: '[CONFIRM]',
+    name: 'IDEEZA Hackathon (Cohort 7)',
+    role: '3rd Place · Enboch Boat & Coffee Drying Monitor',
+    year: 'Nov 2026',
     category: 'AI',
-    detail: 'Built autonomous water hyacinth boat prototype and IoT coffee drying-bed monitor.',
+    detail:
+      'Placed 3rd with the autonomous solar water hyacinth boat (certificate available) and built the Coffee Drying Monitor group project.',
+  },
+  {
+    id: 'sda-ai-camp',
+    name: 'Skills Development Agency (SDA) Industrial AI Skills Camp',
+    role: 'Camp Graduate & Qualification Applicant',
+    year: 'Sep — Oct 2026',
+    category: 'AI',
+    detail:
+      'Attended and completed the online camp (21–23 Sep 2026) and submitted CV + portfolio for qualification selection (Oct 2026).',
   },
   {
     id: 'insa-summer-camp',
     name: 'INSA Summer Camp',
     role: 'Mobile & Full-Stack Builder (Tegagn, Meketa)',
-    year: 'Aug — Sep 2026',
+    year: 'Summer 2026',
     category: 'Mobile',
-    detail: 'Built Tegagn service marketplace and Ethio Scam Shield (Meketa) offline SMS security app.',
+    detail:
+      'Completed summer camp building Tegagn service marketplace and Ethio Scam Shield (Meketa) offline SMS security app.',
   },
   {
     id: 'gifty-tech-prod',
@@ -74,6 +78,14 @@ export const experiences: ExperienceItem[] = [
     year: 'Feb 2026',
     category: 'Web',
     detail: 'Engineered donor-dispatch and hospital scheduling platform deployed on Render.',
+  },
+  {
+    id: 'cursor-hackathon',
+    name: 'Cursor Hackathon',
+    role: '3rd Place (Certificate)',
+    year: '2025',
+    category: 'AI',
+    detail: 'Earned 3rd place recognition and certificate at the 2025 Cursor Hackathon.',
   },
   {
     id: 'open-source-github',

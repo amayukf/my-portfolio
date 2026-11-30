@@ -54,8 +54,8 @@ export const projects: ProjectCaseStudy[] = [
       'Non-custodial Solana tipping, real-time OBS SSE overlays, and ElevenLabs AI voice alerts for live streamers.',
     role: 'Full-Stack & Web3 Developer',
     launch: '2026',
-    teamContext: 'DEV3PACK Solana Hackathon (Nov 2026 · Devnet)',
-    recognition: ['Web', 'AI Voice', 'Web3', 'DEV3PACK'],
+    teamContext: 'DEV3PACK Solana Hackathon (Nov 2026 · 3rd Place)',
+    recognition: ['Web', 'AI Voice', 'Web3', '3rd Place · DEV3PACK'],
     problem:
       'Streamers accepting crypto tips rarely get immediate, broadcast-ready audio/visual alerts that match traditional donation overlays without custodial friction.',
     solution:
@@ -92,9 +92,9 @@ export const projects: ProjectCaseStudy[] = [
     shortDescription:
       'Solar-powered autonomous boat engineered to detect and collect invasive water hyacinth in Ethiopian lakes.',
     role: 'Hardware & AI Systems Builder',
-    launch: '[CONFIRM]',
-    teamContext: 'IDEEZA Hackathon Project',
-    recognition: ['Hardware', 'AI Vision', 'Hackathon', 'Solar'],
+    launch: '2026',
+    teamContext: 'IDEEZA Hackathon Cohort 7 (Nov 2026 · 3rd Place)',
+    recognition: ['Hardware', 'AI Vision', 'Solar', '3rd Place · IDEEZA'],
     problem:
       'Invasive water hyacinth (Enboch) chokes Ethiopian freshwater lakes such as Lake Tana and Lake Chamo, disrupting fishing, transport, and local ecosystems.',
     solution:
@@ -132,7 +132,7 @@ export const projects: ProjectCaseStudy[] = [
       'Service marketplace connecting Ethiopian households with vetted plumbers, electricians, and builders.',
     role: 'Mobile & Full-Stack Developer',
     launch: '2026',
-    teamContext: 'INSA Summer Camp Project (Aug 2026)',
+    teamContext: 'INSA Summer Camp Project (Summer 2026)',
     recognition: ['Mobile', 'Web', 'INSA Camp', 'Marketplace'],
     problem:
       'Finding reliable plumbers, electricians, or masons in local neighborhoods relies mostly on word-of-mouth, with no clear pricing expectations or availability tracking.',
@@ -171,7 +171,7 @@ export const projects: ProjectCaseStudy[] = [
       'Offline-first SMS fraud detection, explainable AI, and bank receipt verification built in Flutter for Ethiopian mobile users.',
     role: 'Flutter & AI Developer',
     launch: '2026',
-    teamContext: 'INSA Summer Camp Project (Sep — Nov 2026)',
+    teamContext: 'INSA Summer Camp Project (Summer 2026)',
     recognition: ['Mobile', 'Offline AI', 'INSA Camp', '43/43 Tests'],
     problem:
       'SMS phishing, fake prize alerts, and mobile-money impersonation target everyday phone users who often do not have active data connections to check suspicious links or receipts.',
@@ -248,9 +248,9 @@ export const projects: ProjectCaseStudy[] = [
     shortDescription:
       'Drying-bed sensor monitor for coffee washing stations tracking moisture, temperature, and uneven drying.',
     role: 'IoT & Interface Designer (Group)',
-    launch: '[CONFIRM]',
-    teamContext: 'Group Competition Project · Designed with IDEEZA',
-    recognition: ['Hardware', 'IoT', 'AgriTech', 'Competition'],
+    launch: '2026',
+    teamContext: 'IDEEZA Hackathon Group Project (Nov 2026)',
+    recognition: ['Hardware', 'IoT', 'AgriTech', 'IDEEZA Hackathon'],
     problem:
       'At Ethiopian coffee washing stations, raised drying beds rely on manual checks; uneven moisture or overheating quietly degrades export cup quality.',
     solution:
