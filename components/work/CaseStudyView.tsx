@@ -149,7 +149,7 @@ export function CaseStudyView({
                     </a>
                   ) : (
                     <span className="inline-flex items-center rounded-full border border-[var(--border)] px-3 py-1.5 font-mono text-[11px] text-[var(--ink-subtle)]">
-                      Repo [CONFIRM]
+                      {project.isPrivateRepo ? 'Private repo' : 'Repo [CONFIRM]'}
                     </span>
                   )}
                 </div>
@@ -172,14 +172,14 @@ export function CaseStudyView({
                     alt={item.caption}
                     fill
                     sizes="(max-width: 1024px) 100vw, 768px"
-                    className="object-cover"
+                    className="object-cover object-top"
                     priority={idx === 0}
                   />
                 </div>
                 <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[var(--border)] px-4 py-2.5 font-mono text-[11px] text-[var(--ink-muted)]">
                   <span>{item.caption}</span>
                   <span className="shrink-0">
-                    {project.needsScreenshot ? 'Device mockup preview' : 'Verified frame'}
+                    {item.src.endsWith('.svg') ? 'Device mockup preview' : 'Live screenshot'}
                   </span>
                 </figcaption>
               </figure>

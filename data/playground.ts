@@ -31,18 +31,16 @@ export const playgroundItems: PlaygroundItem[] = [
     liveUrl: 'https://mega-trading.vercel.app',
   },
   {
-    id: 'exam-papers-platform',
-    title: 'Fetena Hub (Exam Papers Platform)',
+    id: 'focus-auwc',
+    title: 'FOCUS AUWC Website',
     category: 'Product',
     year: '2026',
     summary:
-      'Past examination archive and study platform for Ambo University students built with React 19 and hosted on Cloudflare Pages.',
-    stack: ['React 19', 'TypeScript', 'Cloudflare Pages'],
+      'Campus student fellowship hub built for Ambo University Woliso Campus with weekly schedules and mobile-first resources.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS'],
     aspect: 'square',
     previewType: 'ui',
-    status: 'Live Archive',
-    repoUrl: 'https://github.com/amayukf/Fetena-hub',
-    liveUrl: 'https://fetenahub.pages.dev/',
+    status: 'Campus Web Build',
   },
   {
     id: 'horo-transport',

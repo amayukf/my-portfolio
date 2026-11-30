@@ -19,18 +19,19 @@ export interface ProjectCaseStudy {
   stack: string[]
   learned: string[]
   github?: string
+  isPrivateRepo?: boolean
   liveDemo?: string
   needsScreenshot: boolean
   needsLinks: boolean
   accentTint: string
   mockupVariant:
     | 'solstream'
+    | 'fetena-hub'
     | 'enboch'
     | 'tegagn'
     | 'meketa'
     | 'tenaye'
     | 'coffee'
-    | 'focus'
     | 'gifty'
     | 'blood'
     | 'shopease'
@@ -73,19 +74,56 @@ export const projects: ProjectCaseStudy[] = [
     ],
     github: 'https://github.com/amayukf/Solstream',
     liveDemo: 'https://solstream-six.vercel.app',
-    needsScreenshot: true,
+    needsScreenshot: false,
     needsLinks: false,
     accentTint: '#2B45FF',
     mockupVariant: 'solstream',
-    thumbnail: '/images/projects/solstream.svg',
+    thumbnail: '/images/projects/solstream-live.png',
     gallery: [
-      { src: '/images/projects/solstream.svg', caption: 'Tip checkout & live OBS overlay preview' },
+      { src: '/images/projects/solstream-live.png', caption: 'Live SolStream homepage & Devnet tip widget' },
       { src: '/images/projects/solstream-flow.svg', caption: 'Devnet transaction listener & ElevenLabs voice queue' },
     ],
   },
   {
-    slug: 'water-hyacinth-boat',
+    slug: 'fetena-hub',
     number: '02',
+    title: 'Fetena Hub',
+    categoryLabel: 'Web / EdTech',
+    categories: ['WEB'],
+    shortDescription:
+      'Past examination archive and study platform built for Ambo University students, organized by stream and semester.',
+    role: 'Full-Stack Developer',
+    launch: '2026',
+    teamContext: 'Ambo University Student Study Platform (Oct — Nov 2026)',
+    recognition: ['Web', 'React 19', 'Ambo University', 'Cloudflare Pages'],
+    problem:
+      'University students spend hours chasing scattered PDFs and mismatched past exam papers across chat groups before midterms and finals.',
+    solution:
+      'Built Fetena Hub as a calm, structured archive organizing past exam papers by freshman/senior stream, year, and semester with instant course browsing and free sample previews.',
+    features: [
+      'Stream & semester course filter (Natural Science & Social Science)',
+      'Structured course catalog with instant paper counts and sample previews',
+      'Fast React 19 interface deployed on Cloudflare Pages for campus mobile speeds',
+    ],
+    stack: ['React 19', 'TypeScript', 'Tailwind CSS', 'Cloudflare Pages'],
+    learned: [
+      'Designing calm information hierarchy so stressed students find the right course in seconds.',
+      'Keeping initial bundle weight minimal for students on mobile data.',
+    ],
+    github: 'https://github.com/amayukf/Fetena-hub',
+    liveDemo: 'https://fetenahub.pages.dev/',
+    needsScreenshot: false,
+    needsLinks: false,
+    accentTint: '#0D5C46',
+    mockupVariant: 'fetena-hub',
+    thumbnail: '/images/projects/fetena-hub-live.png',
+    gallery: [
+      { src: '/images/projects/fetena-hub-live.png', caption: 'Live Fetena Hub homepage & semester course preview (fetenahub.pages.dev)' },
+    ],
+  },
+  {
+    slug: 'water-hyacinth-boat',
+    number: '03',
     title: 'Water Hyacinth (Enboch) Boat',
     categoryLabel: 'Hardware / AI',
     categories: ['HARDWARE', 'AI'],
@@ -124,7 +162,7 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     slug: 'tegagn',
-    number: '03',
+    number: '04',
     title: 'Tegagn (ጠጋኝ)',
     categoryLabel: 'Mobile / Web',
     categories: ['MOBILE', 'WEB'],
@@ -150,20 +188,20 @@ export const projects: ProjectCaseStudy[] = [
       'Keeping mobile payloads lightweight for reliable use on 3G connections.',
     ],
     github: 'https://github.com/amayukf/Tegang',
-    liveDemo: undefined,
-    needsScreenshot: true,
-    needsLinks: true,
+    liveDemo: 'https://tegang.vercel.app',
+    needsScreenshot: false,
+    needsLinks: false,
     accentTint: '#2B45FF',
     mockupVariant: 'tegagn',
-    thumbnail: '/images/projects/tegagn.svg',
+    thumbnail: '/images/projects/tegagn-live.jpg',
     gallery: [
-      { src: '/images/projects/tegagn.svg', caption: 'Tegagn trade directory & technician booking view' },
+      { src: '/images/projects/tegagn-live.jpg', caption: 'Live Tegagn web marketplace (tegang.vercel.app)' },
       { src: '/images/projects/tegagn-mobile.svg', caption: 'Mobile request tracking flow' },
     ],
   },
   {
     slug: 'ethio-scam-shield',
-    number: '04',
+    number: '05',
     title: 'Ethio Scam Shield (Meketa)',
     categoryLabel: 'Mobile / AI',
     categories: ['MOBILE', 'AI'],
@@ -202,7 +240,7 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     slug: 'tenaye-info',
-    number: '05',
+    number: '06',
     title: 'Tenaye Info',
     categoryLabel: 'Web / AI',
     categories: ['WEB', 'AI'],
@@ -228,20 +266,20 @@ export const projects: ProjectCaseStudy[] = [
       'Handling Amharic Ge’ez script typography cleanly alongside English technical terms.',
     ],
     github: undefined,
-    liveDemo: undefined,
-    needsScreenshot: true,
+    liveDemo: 'https://tenaye-info.onrender.com',
+    needsScreenshot: false,
     needsLinks: true,
     accentTint: '#2B45FF',
     mockupVariant: 'tenaye',
-    thumbnail: '/images/projects/tenaye.svg',
+    thumbnail: '/images/projects/tenaye-live.png',
     gallery: [
-      { src: '/images/projects/tenaye.svg', caption: 'Bilingual medicine lookup & photo identification' },
+      { src: '/images/projects/tenaye-live.png', caption: 'Live Tenaye Info web app (tenaye-info.onrender.com)' },
       { src: '/images/projects/tenaye-chat.svg', caption: 'Pharmacy locator & Amharic AI guidance chat' },
     ],
   },
   {
     slug: 'coffee-drying-monitor',
-    number: '06',
+    number: '07',
     title: 'Coffee Drying Monitor',
     categoryLabel: 'Hardware / IoT',
     categories: ['HARDWARE'],
@@ -279,42 +317,6 @@ export const projects: ProjectCaseStudy[] = [
     ],
   },
   {
-    slug: 'focus-auwc',
-    number: '07',
-    title: 'FOCUS AUWC Website',
-    categoryLabel: 'Web',
-    categories: ['WEB'],
-    shortDescription:
-      'Community website for the student fellowship at Ambo University Woliso Campus.',
-    role: 'Web Developer',
-    launch: '[CONFIRM]',
-    teamContext: 'Ambo University Woliso Campus Fellowship',
-    recognition: ['Web', 'Community', 'Campus'],
-    problem:
-      'Incoming and current students at Ambo University Woliso Campus lacked a central place to discover weekly schedules, announcements, and fellowship resources.',
-    solution:
-      'Built a clean, fast-loading web hub tailored for mobile campus access with clear event schedules, leadership contacts, and resource links.',
-    features: [
-      'Mobile-first schedule and campus announcement layout',
-      'Lightweight asset bundle tuned for campus mobile data speeds',
-      'Clear newcomer onboarding and fellowship group directory',
-    ],
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
-    learned: [
-      'Prioritizing fast first-contentful paint for students browsing on campus mobile networks.',
-    ],
-    github: undefined,
-    liveDemo: undefined,
-    needsScreenshot: true,
-    needsLinks: true,
-    accentTint: '#2B45FF',
-    mockupVariant: 'focus',
-    thumbnail: '/images/projects/focus.svg',
-    gallery: [
-      { src: '/images/projects/focus.svg', caption: 'FOCUS AUWC campus hub & weekly schedule' },
-    ],
-  },
-  {
     slug: 'gifty-tech',
     number: '08',
     title: 'GiftyTech Ethiopia',
@@ -343,51 +345,52 @@ export const projects: ProjectCaseStudy[] = [
     ],
     github: 'https://github.com/amayukf/gifty-tech',
     liveDemo: 'https://gifty-tech.vercel.app',
-    needsScreenshot: true,
+    needsScreenshot: false,
     needsLinks: false,
     accentTint: '#111113',
     mockupVariant: 'gifty',
-    thumbnail: '/images/projects/gifty.svg',
+    thumbnail: '/images/projects/gifty-live.jpg',
     gallery: [
-      { src: '/images/projects/gifty.svg', caption: 'GiftyTech Ethiopia commercial storefront layout' },
+      { src: '/images/projects/gifty-live.jpg', caption: 'Live GiftyTech Ethiopia storefront (gifty-tech.vercel.app)' },
     ],
   },
   {
-    slug: 'woliso-blood-management',
+    slug: 'addis-ababa-blood-management',
     number: '09',
-    title: 'Woliso Blood Management',
+    title: 'Addis Ababa Blood Management',
     categoryLabel: 'Web / Healthcare',
     categories: ['WEB'],
     shortDescription:
-      'Django REST and React 19 emergency donor-dispatch and hospital scheduling platform.',
+      'Full-stack blood donation network connecting donors with Addis Ababa regional drives, live impact tracking, and scheduling.',
     role: 'Full-Stack Developer',
     launch: '2026',
-    teamContext: 'Full-Stack Healthcare Build (Feb 2026) · Deployed on Render',
+    teamContext: 'Full-Stack Healthcare Build (Feb 2026)',
     recognition: ['Full-stack', 'Django REST', 'React 19', 'Healthcare'],
     problem:
-      'Regional medical stations needed a centralized workflow to coordinate emergency blood donor dispatch, station appointments, and unit inventory.',
+      'Regional blood centers needed a centralized workflow for donors to discover active Addis Ababa drives, schedule appointments, and track donation impact.',
     solution:
-      'Built a decoupled Django REST API with JWT authentication paired with a React 19 frontend supporting separate donor and medical-staff administration portals.',
+      'Built a decoupled Django REST API with JWT authentication paired with a React frontend supporting donor onboarding, blood tracking, and hospital scheduling.',
     features: [
+      'Donor registration, impact tracking (+3 lives per donation), and scheduling',
       'JWT authentication with role-based access for Donors and Medical Admins',
-      'Emergency dispatch scheduling and station appointment booking',
-      'Inventory tracking across blood types and donation volume summaries',
-      'Live full-stack deployment hosted on Render',
+      'Live regional blood drive discovery and station inventory tracking',
+      'Deployed production frontend hosted on Cloudflare Pages',
     ],
     stack: ['React 19', 'Django REST', 'Python', 'JWT', 'PostgreSQL'],
     learned: [
       'Designing strict role boundaries between donor-facing endpoints and hospital admin routes.',
-      'Handling cold-start loading states gracefully on free-tier PaaS backends.',
+      'Structuring clear donation workflows that encourage repeat community participation.',
     ],
-    github: 'https://github.com/amayukf/2blood-donation-management-system',
-    liveDemo: 'https://blood-donation-frontend-rxfc.onrender.com/',
-    needsScreenshot: true,
+    github: undefined,
+    isPrivateRepo: true,
+    liveDemo: 'https://aablood.pages.dev/',
+    needsScreenshot: false,
     needsLinks: false,
-    accentTint: '#B91C1C',
+    accentTint: '#E11D48',
     mockupVariant: 'blood',
-    thumbnail: '/images/projects/blood.svg',
+    thumbnail: '/images/projects/aablood-live.jpg',
     gallery: [
-      { src: '/images/projects/blood.svg', caption: 'Donor dispatch dashboard & blood inventory overview' },
+      { src: '/images/projects/aablood-live.jpg', caption: 'Live Addis Ababa Blood Management platform (aablood.pages.dev)' },
     ],
   },
   {

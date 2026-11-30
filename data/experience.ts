@@ -72,12 +72,12 @@ export const experiences: ExperienceItem[] = [
     detail: 'Designed and deployed commercial electronics storefront scoring 95+ on Lighthouse.',
   },
   {
-    id: 'woliso-blood-prod',
-    name: 'Woliso Blood Management',
+    id: 'addis-ababa-blood-prod',
+    name: 'Addis Ababa Blood Management',
     role: 'Full-Stack Engineer (Django + React 19)',
     year: 'Feb 2026',
     category: 'Web',
-    detail: 'Engineered donor-dispatch and hospital scheduling platform deployed on Render.',
+    detail: 'Engineered regional blood donor dispatch and hospital scheduling platform deployed at aablood.pages.dev.',
   },
   {
     id: 'cursor-hackathon',

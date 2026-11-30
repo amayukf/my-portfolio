@@ -317,7 +317,7 @@ export function WorkRibbonView() {
                         alt={`${project.title} preview`}
                         fill
                         sizes="(max-width: 1280px) 360px, 410px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                         priority={i < 3}
                       />
                       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 py-3 text-white">
@@ -367,7 +367,7 @@ export function WorkRibbonView() {
                         alt={`${activeProject.title} preview`}
                         fill
                         sizes="(max-width: 1024px) 100vw, 410px"
-                        className="object-cover"
+                        className="object-cover object-top"
                         priority
                       />
                     </div>
