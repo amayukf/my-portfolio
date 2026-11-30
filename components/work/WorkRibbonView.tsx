@@ -311,7 +311,11 @@ export function WorkRibbonView() {
                       zIndex: Math.round(30 - absDelta * 10),
                     }}
                   >
-                    <div className="relative aspect-[16/10] w-full bg-[var(--surface)]">
+                    <div
+                      className={`relative w-full bg-[var(--surface)] ${
+                        project.thumbnail.endsWith('.svg') ? 'aspect-[16/10]' : 'aspect-[2/1]'
+                      }`}
+                    >
                       <Image
                         src={project.thumbnail}
                         alt={`${project.title} preview`}
@@ -361,7 +365,11 @@ export function WorkRibbonView() {
                     }}
                     className="block"
                   >
-                    <div className="relative aspect-[16/10] w-full bg-[var(--surface)]">
+                    <div
+                      className={`relative w-full bg-[var(--surface)] ${
+                        activeProject.thumbnail.endsWith('.svg') ? 'aspect-[16/10]' : 'aspect-[2/1]'
+                      }`}
+                    >
                       <Image
                         src={activeProject.thumbnail}
                         alt={`${activeProject.title} preview`}

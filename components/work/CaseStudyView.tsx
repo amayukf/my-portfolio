@@ -166,7 +166,11 @@ export function CaseStudyView({
                 key={item.src}
                 className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-sm"
               >
-                <div className="relative aspect-[3/2] w-full bg-[var(--surface)]">
+                <div
+                  className={`relative w-full bg-[var(--surface)] ${
+                    item.src.endsWith('.svg') ? 'aspect-[3/2]' : 'aspect-[2/1]'
+                  }`}
+                >
                   <Image
                     src={item.src}
                     alt={item.caption}
