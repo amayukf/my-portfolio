@@ -38,6 +38,7 @@ export interface ProjectCaseStudy {
     | 'blood'
     | 'shopease'
   thumbnail: string
+  imageFit?: 'cover' | 'contain'
   mobileFrames?: {
     src: string
     label: string
@@ -163,6 +164,7 @@ export const projects: ProjectCaseStudy[] = [
     accentTint: '#1E6B52',
     mockupVariant: 'enboch',
     thumbnail: '/images/projects/enboch-live.png',
+    imageFit: 'contain',
     gallery: [
       { src: '/images/projects/enboch-live.png', caption: 'IDEEZA 3D hardware render — solar twin-hull collector (ideeza.com/project/14535)' },
       { src: '/images/projects/enboch-arch.svg', caption: 'Solar power & collection conveyor system diagram' },
@@ -317,14 +319,17 @@ export const projects: ProjectCaseStudy[] = [
       'Collaborating across hardware layout and operator-facing telemetry views.',
     ],
     github: undefined,
-    liveDemo: undefined,
-    needsScreenshot: true,
-    needsLinks: true,
+    repoBadgeLabel: 'Hardware on IDEEZA',
+    liveDemo: 'https://www.ideeza.com/project/14322',
+    liveLabel: 'View on IDEEZA',
+    needsScreenshot: false,
+    needsLinks: false,
     accentTint: '#7C4D2B',
     mockupVariant: 'coffee',
-    thumbnail: '/images/projects/coffee.svg',
+    thumbnail: '/images/projects/coffee-live.png',
+    imageFit: 'contain',
     gallery: [
-      { src: '/images/projects/coffee.svg', caption: 'Washing station bed telemetry & uneven-drying alerts' },
+      { src: '/images/projects/coffee-live.png', caption: 'IDEEZA 3D hardware probe — coffee drying-bed monitor (ideeza.com/project/14322)' },
       { src: '/images/projects/coffee-node.svg', caption: 'IDEEZA sensor node & power layout' },
     ],
   },

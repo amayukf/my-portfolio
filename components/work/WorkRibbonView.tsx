@@ -366,7 +366,11 @@ export function WorkRibbonView() {
                           alt={`${project.title} preview`}
                           fill
                           sizes="(max-width: 1280px) 360px, 410px"
-                          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                          className={`transition-transform duration-500 group-hover:scale-[1.03] ${
+                            project.imageFit === 'contain'
+                              ? 'bg-[#F5F5F6] object-contain object-center p-2'
+                              : 'object-cover object-top'
+                          }`}
                           priority={i < 3}
                         />
                       )}
@@ -426,7 +430,11 @@ export function WorkRibbonView() {
                           alt={`${activeProject.title} preview`}
                           fill
                           sizes="(max-width: 1024px) 100vw, 410px"
-                          className="object-cover object-top"
+                          className={
+                            activeProject.imageFit === 'contain'
+                              ? 'bg-[#F5F5F6] object-contain object-center p-2'
+                              : 'object-cover object-top'
+                          }
                           priority
                         />
                       )}

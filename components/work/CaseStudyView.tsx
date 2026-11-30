@@ -186,7 +186,11 @@ export function CaseStudyView({
                     alt={item.caption}
                     fill
                     sizes="(max-width: 1024px) 100vw, 768px"
-                    className="object-cover object-top"
+                    className={
+                      project.imageFit === 'contain' && !item.src.endsWith('.svg')
+                        ? 'bg-[#F5F5F6] object-contain object-center p-3'
+                        : 'object-cover object-top'
+                    }
                     priority={idx === 0}
                   />
                 </div>
