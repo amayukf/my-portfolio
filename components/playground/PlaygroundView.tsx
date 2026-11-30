@@ -310,17 +310,30 @@ export function PlaygroundView() {
                   </button>
                 </div>
 
-                {selected.repoUrl && (
-                  <a
-                    href={selected.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#2B45FF] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1E36E0]"
-                  >
-                    <span>View repository</span>
-                    <ArrowUpRight size={14} />
-                  </a>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {selected.liveUrl && (
+                    <a
+                      href={selected.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#2B45FF] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1E36E0]"
+                    >
+                      <span>Live demo</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  )}
+                  {selected.repoUrl && (
+                    <a
+                      href={selected.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      <span>Repository</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>

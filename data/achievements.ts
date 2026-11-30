@@ -77,14 +77,14 @@ export const achievements: AchievementSlide[] = [
     category: 'Web3 & AI Hackathon',
     title: 'DEV3PACK Hackathon — SolStream Live Tipping & AI Voice',
     organization: 'DEV3PACK',
-    date: '[CONFIRM]',
+    date: 'Nov 2026',
     outcome: 'Result: [CONFIRM]',
     confirmed: false,
     summary:
-      'Built SolStream on Solana devnet: instant creator tipping tied to OBS broadcast overlays and ElevenLabs synthesized voice alerts.',
+      'Built SolStream on Solana devnet: non-custodial creator tipping tied to OBS SSE broadcast overlays and ElevenLabs synthesized voice alerts.',
     highlights: [
-      'End-to-end Solana devnet transaction tracking to live browser overlay',
-      'Queued ElevenLabs voice readouts for real-time streamer notifications',
+      'End-to-end Solana Anchor send_tip transaction tracking to <10ms OBS overlay',
+      'Queued ElevenLabs voice readouts persisted with Supabase Postgres & Storage',
     ],
     projectSlug: 'solstream',
   },
@@ -95,7 +95,7 @@ export const achievements: AchievementSlide[] = [
     category: 'Summer Engineering Camp',
     title: 'INSA Summer Camp — Tegagn & Ethio Scam Shield (Meketa)',
     organization: 'INSA Summer Camp',
-    date: '[CONFIRM]',
+    date: 'Aug — Sep 2026',
     outcome: 'Completed Camp Projects',
     confirmed: true,
     summary:

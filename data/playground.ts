@@ -11,6 +11,7 @@ export interface PlaygroundItem {
   accent?: string
   status?: string
   repoUrl?: string
+  liveUrl?: string
 }
 
 export const playgroundItems: PlaygroundItem[] = [
@@ -18,26 +19,30 @@ export const playgroundItems: PlaygroundItem[] = [
     id: 'mega-journal',
     title: 'MEGA JOURNAL',
     category: 'Product',
-    year: '2025',
+    year: '2026',
     summary:
-      'Trading journal web app tracking setups, R:R execution notes, emotional discipline tags, and session review metrics.',
-    stack: ['React', 'TypeScript', 'Charts'],
+      'Data-driven trading performance journal built with Vanilla JS, Express, MongoDB, and Chart.js to log trades, R:R edges, and drawdown leaks.',
+    stack: ['JavaScript', 'Node.js', 'MongoDB', 'Chart.js'],
     aspect: 'tall',
     previewType: 'ui',
     accent: '#2B45FF',
-    status: 'Web App Experiment',
+    status: 'Live Web App',
+    repoUrl: 'https://github.com/amayukf/trading-perfomance',
+    liveUrl: 'https://mega-trading.vercel.app',
   },
   {
     id: 'exam-papers-platform',
-    title: 'Exam Papers Platform',
-    category: 'Prototype',
-    year: 'Planned',
+    title: 'Fetena Hub (Exam Papers Platform)',
+    category: 'Product',
+    year: '2026',
     summary:
-      'Structured archive for Ethiopian university & exit exam past papers with topic filtering and quick timed practice.',
-    stack: ['Next.js', 'PostgreSQL', 'Search'],
+      'Past examination archive and study platform for Ambo University students built with React 19 and hosted on Cloudflare Pages.',
+    stack: ['React 19', 'TypeScript', 'Cloudflare Pages'],
     aspect: 'square',
     previewType: 'ui',
-    status: 'Planned Concept',
+    status: 'Live Archive',
+    repoUrl: 'https://github.com/amayukf/Fetena-hub',
+    liveUrl: 'https://fetenahub.pages.dev/',
   },
   {
     id: 'horo-transport',
@@ -56,14 +61,15 @@ export const playgroundItems: PlaygroundItem[] = [
     id: 'neuroui',
     title: 'NeuroUI',
     category: 'Product',
-    year: '2025',
+    year: '2026',
     summary:
       'AI React component synthesizer pairing prompt-to-UI generation with an embedded Sandpack + Monaco live preview runtime.',
     stack: ['Next.js', 'Sandpack', 'Monaco'],
     aspect: 'tall',
     previewType: 'ui',
-    status: 'Prototype',
+    status: 'Live Prototype',
     repoUrl: 'https://github.com/amayukf/NeuroUI',
+    liveUrl: 'https://neuroui.onrender.com/',
   },
   {
     id: 'school-management',
