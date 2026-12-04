@@ -28,6 +28,7 @@ export function WorkRibbonView() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [smoothPos, setSmoothPos] = useState(0)
 
+  const ribbonRef = useRef<HTMLDivElement>(null)
   const targetRef = useRef(0)
   const currentRef = useRef(0)
   const rafRef = useRef<number>(0)
@@ -139,18 +140,25 @@ export function WorkRibbonView() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [stepBy])
 
-  const onWheelRibbon = (e: React.WheelEvent<HTMLDivElement>) => {
-    const now = performance.now()
-    if (Math.abs(e.deltaY) < 12) return
-    const goingDown = e.deltaY > 0
-    // Release wheel at boundaries so user can scroll naturally to Hero or Playground
-    if (goingDown && activeIndex >= filteredProjects.length - 1) return
-    if (!goingDown && activeIndex <= 0) return
-    e.preventDefault()
-    if (now - wheelLockRef.current < 160) return
-    wheelLockRef.current = now
-    stepBy(goingDown ? 1 : -1)
-  }
+  // Non-passive native wheel listener on the 3D ribbon stage so trackpad/mouse swipes
+  // stay locked on the ribbon instead of scrolling the whole page
+  useEffect(() => {
+    const el = ribbonRef.current
+    if (!el) return
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      e.stopPropagation()
+      const now = performance.now()
+      if (Math.abs(e.deltaY) < 8) return
+      if (now - wheelLockRef.current < 170) return
+      wheelLockRef.current = now
+      stepBy(e.deltaY > 0 ? 1 : -1)
+    }
+
+    el.addEventListener('wheel', handleWheel, { passive: false })
+    return () => el.removeEventListener('wheel', handleWheel)
+  }, [stepBy])
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'touch') return
@@ -212,7 +220,7 @@ export function WorkRibbonView() {
         </div>
 
         <div className="space-y-4">
-          {(showAllMobile ? filteredProjects : filteredProjects.slice(0, 3)).map((project, idx) => (
+          {(showAllMobile ? filteredProjects : filteredProjects.slice(0, 4)).map((project, idx) => (
             <TransitionLink
               key={`mobile-card-${project.slug}`}
               href={`/work/${project.slug}`}
@@ -277,15 +285,15 @@ export function WorkRibbonView() {
           ))}
         </div>
 
-        {filteredProjects.length > 3 && (
+        {filteredProjects.length > 4 && (
           <button
             type="button"
             onClick={() => setShowAllMobile((v) => !v)}
-            className="mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            className="mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2B45FF] px-6 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-[#2B45FF]/20 transition hover:bg-[#1E36E0]"
           >
             {showAllMobile
-              ? 'Show top 3 ↑'
-              : `See all ${filteredProjects.length} projects ↓`}
+              ? 'Show top 4 ↑'
+              : `More projects (${filteredProjects.length - 4} more) ↓`}
           </button>
         )}
       </div>
@@ -378,7 +386,7 @@ export function WorkRibbonView() {
         <div className="order-1 lg:order-2 lg:col-span-5">
           {/* DESKTOP 3D RIBBON */}
           <div
-            onWheel={onWheelRibbon}
+            ref={ribbonRef}
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             role="region"
