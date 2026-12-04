@@ -289,7 +289,7 @@ export function WorkRibbonView() {
           <button
             type="button"
             onClick={() => setShowAllMobile((v) => !v)}
-            className="mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2B45FF] px-6 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-[#2B45FF]/20 transition hover:bg-[#1E36E0]"
+            className="mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-6 font-mono text-xs font-bold uppercase tracking-wider text-[var(--bg)] transition hover:opacity-85"
           >
             {showAllMobile
               ? 'Show top 4 ↑'
@@ -608,7 +608,7 @@ export function WorkRibbonView() {
                 code: activeProject.number,
                 word: activeProject.title.toUpperCase(),
               }}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-[#2B45FF] px-5 text-xs font-semibold text-white shadow-md shadow-[#2B45FF]/20 transition hover:bg-[#1E36E0] sm:text-sm"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--ink)] px-5 text-xs font-semibold text-[var(--bg)] transition hover:opacity-85 sm:text-sm"
             >
               <span>View project</span>
               <ArrowUpRight size={15} />

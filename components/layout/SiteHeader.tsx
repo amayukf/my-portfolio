@@ -201,7 +201,7 @@ export function SiteHeader() {
                 onClick={() => setHelloOpen((v) => !v)}
                 aria-expanded={helloOpen}
                 aria-haspopup="menu"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#2B45FF] px-3.5 text-xs font-semibold text-white transition hover:bg-[#1E36E0] sm:px-4"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3.5 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:px-4"
               >
                 <span>Say hello</span>
                 <ArrowUpRight size={14} aria-hidden="true" />

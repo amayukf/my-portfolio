@@ -18,23 +18,24 @@
 }
 
 html.dark {
-  --bg: #0C0D10;
-  --surface: #14161B;
-  --surface-elevated: #1A1D24;
-  --ink: #F2F2F5;
-  --ink-muted: #9FA3B2;
-  --ink-subtle: #686C7A;
+  --bg: #050507;
+  --surface: #0D0E12;
+  --surface-elevated: #14161D;
+  --ink: #F5F5F7;
+  --ink-muted: #9A9EA9;
+  --ink-subtle: #666A78;
   --accent: #4B63FF;
   --accent-hover: #5E74FF;
-  --accent-soft: rgba(75, 99, 255, 0.16);
-  --accent-pale: rgba(75, 99, 255, 0.22);
-  --border: rgba(242, 242, 245, 0.11);
-  --border-strong: rgba(242, 242, 245, 0.24);
+  --accent-soft: rgba(75, 99, 255, 0.14);
+  --accent-pale: rgba(75, 99, 255, 0.2);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.24);
 }
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -71,6 +72,11 @@ html.dark {
 .font-display {
   font-family: var(--font-display);
   letter-spacing: -0.04em;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
 }
 
 .tabular-nums {

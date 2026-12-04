@@ -395,7 +395,7 @@ export function ContactView() {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#2B45FF] px-7 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#1E36E0] disabled:opacity-60"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--ink)] px-7 text-xs font-semibold uppercase tracking-wider text-[var(--bg)] transition hover:opacity-85 disabled:opacity-60"
               >
                 {status === 'loading' ? (
                   <>
