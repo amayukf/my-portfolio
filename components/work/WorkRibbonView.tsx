@@ -24,6 +24,7 @@ export function WorkRibbonView() {
   const { navigate } = usePageTransition()
 
   const [filter, setFilter] = useState<ProjectFilter>('ALL')
+  const [showAllMobile, setShowAllMobile] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const [smoothPos, setSmoothPos] = useState(0)
 
@@ -211,7 +212,7 @@ export function WorkRibbonView() {
         </div>
 
         <div className="space-y-4">
-          {filteredProjects.map((project, idx) => (
+          {(showAllMobile ? filteredProjects : filteredProjects.slice(0, 3)).map((project, idx) => (
             <TransitionLink
               key={`mobile-card-${project.slug}`}
               href={`/work/${project.slug}`}
@@ -275,6 +276,18 @@ export function WorkRibbonView() {
             </TransitionLink>
           ))}
         </div>
+
+        {filteredProjects.length > 3 && (
+          <button
+            type="button"
+            onClick={() => setShowAllMobile((v) => !v)}
+            className="mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            {showAllMobile
+              ? 'Show top 3 ↑'
+              : `See all ${filteredProjects.length} projects ↓`}
+          </button>
+        )}
       </div>
 
       {/* Main 3-Column Desktop Stage (lg+) */}

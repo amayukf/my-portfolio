@@ -22,7 +22,7 @@ export default async function HomePage() {
       </div>
 
       <div id="about" className="scroll-mt-16 border-t border-[var(--border)]">
-        <AboutView github={github} />
+        <AboutView github={github} embedded />
       </div>
 
       <div id="achievements" className="scroll-mt-16 border-t border-[var(--border)]">

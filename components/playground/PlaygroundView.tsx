@@ -65,6 +65,7 @@ export function PlaygroundView({ embedded = false }: { embedded?: boolean }) {
   const reducedMotion = useReducedMotion()
   const containerRef = useRef<HTMLDivElement>(null)
   const [filter, setFilter] = useState<PlaygroundFilter>('ALL')
+  const [showAll, setShowAll] = useState(false)
   const [selected, setSelected] = useState<PlaygroundItem | null>(null)
   const [isDesktop, setIsDesktop] = useState(false)
 
@@ -80,6 +81,11 @@ export function PlaygroundView({ embedded = false }: { embedded?: boolean }) {
     if (filter === 'ALL') return playgroundItems
     return playgroundItems.filter((item) => item.category === filter)
   }, [filter])
+
+  const visibleItems = useMemo(() => {
+    if (!embedded || showAll) return filteredItems
+    return filteredItems.slice(0, 3)
+  }, [embedded, showAll, filteredItems])
 
   const counts = useMemo(() => {
     const map: Record<PlaygroundFilter, number> = {
@@ -109,13 +115,13 @@ export function PlaygroundView({ embedded = false }: { embedded?: boolean }) {
     const c1: PlaygroundItem[] = []
     const c2: PlaygroundItem[] = []
     const c3: PlaygroundItem[] = []
-    filteredItems.forEach((item, i) => {
+    visibleItems.forEach((item, i) => {
       if (i % 3 === 0) c1.push(item)
       else if (i % 3 === 1) c2.push(item)
       else c3.push(item)
     })
     return [c1, c2, c3].filter((col) => col.length > 0)
-  }, [filteredItems])
+  }, [visibleItems])
 
   const selectedIndex = selected
     ? filteredItems.findIndex((x) => x.id === selected.id)
@@ -204,7 +210,7 @@ export function PlaygroundView({ embedded = false }: { embedded?: boolean }) {
       <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {columns.map((col, colIdx) => {
           const yMotion =
-            !reducedMotion && isDesktop && columns.length === 3
+            !reducedMotion && isDesktop && columns.length === 3 && visibleItems.length > 3
               ? colIdx === 0
                 ? col1Y
                 : colIdx === 1
@@ -225,6 +231,20 @@ export function PlaygroundView({ embedded = false }: { embedded?: boolean }) {
           )
         })}
       </div>
+
+      {embedded && filteredItems.length > 3 && (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-6 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink)] shadow-sm transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            {showAll
+              ? 'Show top 3 ↑'
+              : `See all ${filteredItems.length} experiments ↓`}
+          </button>
+        </div>
+      )}
 
       {/* Lightbox Modal */}
       <AnimatePresence>

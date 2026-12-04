@@ -7,14 +7,26 @@ import { profile, skillGroups } from '@/data/profile'
 import type { GitHubSnapshot } from '@/lib/github'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 
-export function AboutView({ github }: { github: GitHubSnapshot }) {
+export function AboutView({
+  github,
+  embedded = false,
+}: {
+  github: GitHubSnapshot
+  embedded?: boolean
+}) {
   const [filter, setFilter] = useState<ExperienceCategory>('All')
+  const [showAllExp, setShowAllExp] = useState(false)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
 
   const filteredExperiences = useMemo(() => {
     if (filter === 'All') return experiences
     return experiences.filter((item) => item.category === filter)
   }, [filter])
+
+  const visibleExperiences = useMemo(() => {
+    if (!embedded || showAllExp || filter !== 'All') return filteredExperiences
+    return filteredExperiences.slice(0, 4)
+  }, [embedded, showAllExp, filter, filteredExperiences])
 
   return (
     <section
@@ -57,7 +69,7 @@ export function AboutView({ github }: { github: GitHubSnapshot }) {
           </div>
 
           <ul className="divide-y divide-[var(--border)]">
-            {filteredExperiences.map((item) => {
+            {visibleExperiences.map((item) => {
               const isHovered = hoveredId === item.id
               return (
                 <li
@@ -85,6 +97,18 @@ export function AboutView({ github }: { github: GitHubSnapshot }) {
               )
             })}
           </ul>
+
+          {embedded && filter === 'All' && filteredExperiences.length > 4 && (
+            <button
+              type="button"
+              onClick={() => setShowAllExp((v) => !v)}
+              className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              {showAllExp
+                ? 'Show less ↑'
+                : `See all ${filteredExperiences.length} experiences ↓`}
+            </button>
+          )}
         </div>
 
         {/* Top-Right: Short Uppercase Blue Statement + Say hello */}
