@@ -43,7 +43,7 @@ export function AchievementsView() {
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
               04 / ACHIEVEMENTS
             </span>
-            <h1 className="sr-only">Achievements, Hackathons &amp; Leadership</h1>
+            <h2 className="sr-only">Achievements, Hackathons &amp; Leadership</h2>
           </div>
 
           <div className="flex items-center gap-3">

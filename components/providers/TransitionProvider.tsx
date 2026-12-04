@@ -106,7 +106,15 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       // Route push right as blue card covers viewport (~380ms)
       const t1 = window.setTimeout(() => {
         router.push(href)
-        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+        const hashIdx = href.indexOf('#')
+        if (hashIdx !== -1) {
+          const id = href.slice(hashIdx + 1)
+          window.setTimeout(() => {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
+          }, 80)
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+        }
       }, 360)
 
       // Hold ~550ms then lift away with wavy edge

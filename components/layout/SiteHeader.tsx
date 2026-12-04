@@ -1,12 +1,14 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Mail, Moon, Send, Sun } from 'lucide-react'
 import { navItems, profile } from '@/data/profile'
 import { useAddisTime } from '@/lib/useAddisTime'
 import { useTheme } from '@/components/providers/ThemeProvider'
+import { usePageTransition } from '@/components/providers/TransitionProvider'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 
 const MOBILE_SHORT_LABELS: Record<string, string> = {
@@ -17,11 +19,21 @@ const MOBILE_SHORT_LABELS: Record<string, string> = {
   '/contact': 'Talk',
 }
 
+const SECTION_IDS: Record<string, string> = {
+  '/': 'work',
+  '/playground': 'playground',
+  '/about': 'about',
+  '/achievements': 'achievements',
+  '/contact': 'contact',
+}
+
 export function SiteHeader() {
   const pathname = usePathname()
   const { theme, toggleTheme, mounted } = useTheme()
+  const { navigate } = usePageTransition()
   const addisTime = useAddisTime()
   const [helloOpen, setHelloOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState<string>('/')
   const helloRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -42,9 +54,59 @@ export function SiteHeader() {
     }
   }, [helloOpen])
 
+  // Scroll-spy for unified one-page homepage ("/")
+  useEffect(() => {
+    if (pathname !== '/') return
+
+    const targets = Object.entries(SECTION_IDS).map(([href, id]) => ({
+      href,
+      el: document.getElementById(id),
+    }))
+
+    const updateActive = () => {
+      const marker = window.scrollY + window.innerHeight * 0.35
+      let current = '/'
+      for (const { href, el } of targets) {
+        if (el && el.offsetTop <= marker) {
+          current = href
+        }
+      }
+      setActiveSection(current)
+    }
+
+    updateActive()
+    window.addEventListener('scroll', updateActive, { passive: true })
+    return () => window.removeEventListener('scroll', updateActive)
+  }, [pathname])
+
   const isNavActive = (href: string) => {
-    if (href === '/') return pathname === '/' || pathname.startsWith('/work/')
+    if (pathname === '/') return activeSection === href
+    if (href === '/') return pathname.startsWith('/work/')
     return pathname.startsWith(href)
+  }
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    item: (typeof navItems)[number]
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return
+    }
+    e.preventDefault()
+    setHelloOpen(false)
+
+    const sectionId = SECTION_IDS[item.href]
+    if (pathname === '/' && sectionId) {
+      const el = document.getElementById(sectionId)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        setActiveSection(item.href)
+        return
+      }
+    }
+
+    const targetHref = sectionId ? `/#${sectionId}` : item.href
+    navigate(targetHref, { code: item.code, word: item.label })
   }
 
   return (
@@ -54,6 +116,12 @@ export function SiteHeader() {
           {/* Top-left: small round photo + Amayu + tiny blue superscript */}
           <TransitionLink
             href="/"
+            onClick={(e) => {
+              if (pathname === '/') {
+                e.preventDefault()
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }
+            }}
             className="group flex min-w-0 items-center gap-2.5 rounded-full pr-2"
             aria-label="Amayu Kaba — Home"
           >
@@ -82,10 +150,10 @@ export function SiteHeader() {
             {navItems.map((item) => {
               const active = isNavActive(item.href)
               return (
-                <TransitionLink
+                <Link
                   key={item.href}
-                  href={item.href}
-                  sectionMeta={{ code: item.code, word: item.label }}
+                  href={`/#${SECTION_IDS[item.href]}`}
+                  onClick={(e) => handleNavClick(e, item)}
                   className={`relative flex items-start gap-0.5 py-1.5 text-[11px] font-semibold tracking-[0.09em] transition-colors ${
                     active
                       ? 'text-[var(--accent)]'
@@ -103,7 +171,7 @@ export function SiteHeader() {
                       transition={{ type: 'spring', stiffness: 420, damping: 30 }}
                     />
                   )}
-                </TransitionLink>
+                </Link>
               )
             })}
           </nav>
@@ -174,15 +242,15 @@ export function SiteHeader() {
                       <ArrowUpRight size={13} />
                     </a>
                     <div className="my-1 border-t border-[var(--border)]" />
-                    <TransitionLink
+                    <Link
                       role="menuitem"
-                      href="/contact"
-                      onClick={() => setHelloOpen(false)}
+                      href="/#contact"
+                      onClick={(e) => handleNavClick(e, navItems[4])}
                       className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-[var(--accent-soft)]"
                     >
                       <span>Open Contact Form</span>
                       <ArrowUpRight size={13} />
-                    </TransitionLink>
+                    </Link>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -200,10 +268,10 @@ export function SiteHeader() {
           {navItems.map((item) => {
             const active = isNavActive(item.href)
             return (
-              <TransitionLink
+              <Link
                 key={item.href}
-                href={item.href}
-                sectionMeta={{ code: item.code, word: item.label }}
+                href={`/#${SECTION_IDS[item.href]}`}
+                onClick={(e) => handleNavClick(e, item)}
                 className={`flex flex-col items-center justify-center rounded-full py-1.5 text-center transition ${
                   active
                     ? 'bg-[#2B45FF] text-white shadow-sm'
@@ -216,7 +284,7 @@ export function SiteHeader() {
                 <span className="mt-0.5 text-[11px] font-semibold leading-tight tracking-tight">
                   {MOBILE_SHORT_LABELS[item.href] ?? item.label}
                 </span>
-              </TransitionLink>
+              </Link>
             )
           })}
         </div>

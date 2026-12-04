@@ -1,14 +1,8 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
 import { profile } from '@/data/profile'
 
 export function SiteFooter() {
-  const pathname = usePathname()
-
-  // Keep "/" as a locked full-viewport 100dvh 3D ribbon stage without footer scroll
-  if (pathname === '/') return null
-
   return (
     <footer className="mx-auto mt-10 max-w-[1440px] border-t border-[var(--border)] px-4 py-6 sm:px-6 lg:px-10">
       <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-[var(--ink-muted)]">

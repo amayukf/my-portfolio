@@ -61,7 +61,7 @@ function PlaygroundCard({
   )
 }
 
-export function PlaygroundView() {
+export function PlaygroundView({ embedded = false }: { embedded?: boolean }) {
   const reducedMotion = useReducedMotion()
   const containerRef = useRef<HTMLDivElement>(null)
   const [filter, setFilter] = useState<PlaygroundFilter>('ALL')
@@ -155,9 +155,15 @@ export function PlaygroundView() {
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
               02 / PLAYGROUND
             </span>
-            <h1 className="font-display mt-1 text-3xl font-black tracking-[-0.04em] text-[var(--ink)] sm:text-4xl">
-              Experiments &amp; Prototypes
-            </h1>
+            {embedded ? (
+              <h2 className="font-display mt-1 text-3xl font-black tracking-[-0.04em] text-[var(--ink)] sm:text-4xl">
+                Experiments &amp; Prototypes
+              </h2>
+            ) : (
+              <h1 className="font-display mt-1 text-3xl font-black tracking-[-0.04em] text-[var(--ink)] sm:text-4xl">
+                Experiments &amp; Prototypes
+              </h1>
+            )}
           </div>
         </div>
 

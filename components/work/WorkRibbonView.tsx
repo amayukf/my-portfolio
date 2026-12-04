@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowUp, ArrowUpRight, FileText } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react'
 import {
   projectFilters,
   projects,
@@ -140,10 +140,15 @@ export function WorkRibbonView() {
 
   const onWheelRibbon = (e: React.WheelEvent<HTMLDivElement>) => {
     const now = performance.now()
-    if (now - wheelLockRef.current < 160) return
     if (Math.abs(e.deltaY) < 12) return
+    const goingDown = e.deltaY > 0
+    // Release wheel at boundaries so user can scroll naturally to Hero or Playground
+    if (goingDown && activeIndex >= filteredProjects.length - 1) return
+    if (!goingDown && activeIndex <= 0) return
+    e.preventDefault()
+    if (now - wheelLockRef.current < 160) return
     wheelLockRef.current = now
-    stepBy(e.deltaY > 0 ? 1 : -1)
+    stepBy(goingDown ? 1 : -1)
   }
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -163,26 +168,8 @@ export function WorkRibbonView() {
   return (
     <section
       aria-label="Selected work showcase"
-      className="relative flex min-h-[calc(100dvh-4rem)] flex-col justify-between px-4 pb-5 pt-4 sm:px-6 lg:h-[calc(100dvh-4rem)] lg:overflow-hidden lg:px-10 lg:pb-7 lg:pt-6"
+      className="relative flex flex-col justify-between px-4 pb-8 pt-6 sm:px-6 lg:min-h-[calc(100dvh-4rem)] lg:px-10 lg:pb-8 lg:pt-8"
     >
-      {/* Top micro bio bar */}
-      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
-        <p className="max-w-2xl text-xs leading-relaxed text-[var(--ink-muted)] sm:text-[13px]">
-          {profile.heroBio}
-        </p>
-        <div className="flex items-center gap-3">
-          <a
-            href={profile.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            <FileText size={13} />
-            <span>Resume</span>
-            <ArrowUpRight size={12} />
-          </a>
-        </div>
-      </div>
 
       {/* MOBILE NATURAL SCROLLABLE PROJECT FEED (< lg) */}
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-5 py-4 lg:hidden">
@@ -288,20 +275,6 @@ export function WorkRibbonView() {
             </TransitionLink>
           ))}
         </div>
-
-        <TransitionLink
-          href="/playground"
-          sectionMeta={{ code: '02', word: 'PLAYGROUND' }}
-          className="mt-2 flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 text-sm font-bold text-[var(--ink)]"
-        >
-          <div>
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">
-              Up next · 02
-            </span>
-            <span className="font-display text-lg font-extrabold">Explore Playground</span>
-          </div>
-          <ArrowUpRight size={18} className="text-[var(--accent)]" />
-        </TransitionLink>
       </div>
 
       {/* Main 3-Column Desktop Stage (lg+) */}
@@ -313,9 +286,9 @@ export function WorkRibbonView() {
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 01 / SELECTED WORK
               </span>
-              <h1 className="sr-only">
+              <h2 className="sr-only">
                 {profile.displayName} — Selected Software &amp; AI Projects
-              </h1>
+              </h2>
             </div>
 
             {activeProject && (

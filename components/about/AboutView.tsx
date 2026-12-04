@@ -90,7 +90,7 @@ export function AboutView({ github }: { github: GitHubSnapshot }) {
         {/* Top-Right: Short Uppercase Blue Statement + Say hello */}
         <div className="order-1 flex flex-col items-start justify-between gap-6 lg:order-2 lg:col-span-6 lg:items-end lg:text-right">
           <div className="max-w-lg">
-            <h1 className="sr-only">About Amayu Kaba</h1>
+            <h2 className="sr-only">About Amayu Kaba</h2>
             <p className="font-display text-lg font-extrabold uppercase leading-[1.15] tracking-[-0.02em] text-[var(--accent)] sm:text-2xl">
               {profile.aboutStatement}
             </p>

@@ -118,7 +118,7 @@ export function ContactView() {
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
             05 / CONTACT
           </span>
-          <h1 className="sr-only">Contact Amayu Kaba</h1>
+          <h2 className="sr-only">Contact Amayu Kaba</h2>
           <p className="mt-1.5 font-mono text-xs text-[var(--ink-muted)] sm:text-sm">
             It&apos;s <span className="font-semibold text-[var(--ink)] tabular-nums">{addisTime}</span> in Addis, so I&apos;m probably coding.
           </p>
